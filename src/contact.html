@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Link ke file CSS Tailwind lokal Anda -->
+  <link href="./output.css" rel="stylesheet">
+  <!-- Font Awesome untuk Icon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    /* Custom font style */
+    body {
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    
+    /* Gradient Text untuk Logo LocalLift */
+    .logo-gradient-text {
+        background: linear-gradient(90deg, #0b265e 0%, #0b8ce0 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    
+    /* Custom color untuk tombol order dan submit */
+    .btn-primary {
+        background-color: #16255e;
+    }
+    .btn-primary:hover {
+        background-color: #0d1942;
+    }
+  </style>
+  
+  <title>Contact Us - LocalLift Laundry</title>
+</head>
+<body class="bg-[#f8f9fa] text-gray-800 antialiased">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-sm py-4 px-6 md:px-12 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            
+            <!-- Logo -->
+            <div class="flex items-center gap-2">
+                <img src="./img/locallift.png" alt="LocalLift Logo" class="w-10 h-10 object-contain">
+                <span class="text-xl font-bold logo-gradient-text">LocalLift</span>
+            </div>
+
+            <!-- Menu Links (Hidden on mobile) -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
+                <a href="index.html" class="hover:text-blue-900 transition">Home</a>
+                <a href="about-us.html" class="hover:text-blue-900 transition">About Us</a>
+                <a href="service.html" class="hover:text-blue-900 transition">Service</a>
+                <a href="promo.html" class="hover:text-blue-900 transition">Promo</a>
+                <!-- <a href="#" class="hover:text-blue-900 transition">Article</a> -->
+                <a href="contact.html" class="text-blue-900 border-b-2 border-blue-900 pb-1 transition">Contact</a>
+            </div>
+
+            <!-- Call to Action -->
+            <div>
+                <a href="login.html" class="btn-primary text-white text-sm font-medium px-6 py-2.5 rounded-lg hover:bg-blue-900 transition shadow-md">
+                    Login/Register
+                </a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-gray-600 text-xl">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Contact Hero Section -->
+    <section class="bg-white py-16 md:py-20 px-6 md:px-12 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-[#0b1e4e] leading-tight mb-6">
+                Get In Touch With Us
+            </h1>
+            <p class="text-gray-600 text-lg max-w-2xl mx-auto leading-relaxed">
+                Have questions about our services, need a consultation for your laundry business, or want to collaborate? Reach out to our team. We are here to help you!
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Information & Form Section -->
+    <section class="py-16 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Contact Information Cards (Kiri - 1 Kolom di grid) -->
+            <div class="lg:col-span-1 space-y-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex items-center gap-4">
+                    <div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center text-blue-600 text-xl shrink-0">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-[#0b1e4e] text-sm">Alamat Kami</h4>
+                        <p class="text-sm text-gray-500 leading-relaxed">Jl. Merdeka No. 123, Jakarta Pusat, Indonesia</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex items-center gap-4">
+                    <div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center text-blue-600 text-xl shrink-0">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-[#0b1e4e] text-sm">Email Kami</h4>
+                        <a href="mailto:hello@locallift.com" class="text-sm text-blue-600 hover:underline">hello@locallift.com</a>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex items-center gap-4">
+                    <div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center text-blue-600 text-xl shrink-0">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-[#0b1e4e] text-sm">Telepon</h4>
+                        <a href="tel:+6281234567890" class="text-sm text-blue-600 hover:underline">+62 812 3456 7890</a>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex items-center gap-4">
+                    <div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center text-blue-600 text-xl shrink-0">
+                        <i class="fa-regular fa-clock"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-[#0b1e4e] text-sm">Jam Operasional</h4>
+                        <p class="text-sm text-gray-500">Senin - Minggu: 08:00 - 20:00</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form (Kanan - 2 Kolom di grid) -->
+            <div class="lg:col-span-2 bg-white p-8 rounded-xl shadow-sm border border-gray-100">
+                <h3 class="text-2xl font-bold text-[#0b1e4e] mb-6">Kirim Pesan untuk Kami</h3>
+                <form action="#" method="POST" class="space-y-5">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Nama Lengkap</label>
+                            <input type="text" id="name" placeholder="Masukkan nama Anda" required
+                                class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-900 focus:border-transparent transition shadow-sm bg-gray-50">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Alamat Email</label>
+                            <input type="email" id="email" placeholder="Masukkan email Anda" required
+                                class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-900 focus:border-transparent transition shadow-sm bg-gray-50">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="subject" class="block text-sm font-medium text-gray-700 mb-1">Subjek</label>
+                        <input type="text" id="subject" placeholder="Apa yang ingin Anda tanyakan?" required
+                            class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-900 focus:border-transparent transition shadow-sm bg-gray-50">
+                    </div>
+
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Pesan</label>
+                        <textarea id="message" rows="5" placeholder="Tuliskan pertanyaan atau kebutuhan Anda di sini..." required
+                            class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-900 focus:border-transparent transition shadow-sm bg-gray-50 resize-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary text-white font-medium px-8 py-3 rounded-lg transition shadow-md w-full md:w-auto">
+                        <i class="fa-regular fa-paper-plane mr-2"></i> Kirim Pesan
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="pb-16 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+            <!-- Ganti src URL di bawah ini dengan link embed Google Maps lokasi Anda yang sebenarnya -->
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.296143315035!2d106.8266927!3d-6.2087634!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3f4d6f8b6c9%3A0x8f3b8f3b8f3b8f3b!2sMonas!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid" 
+                width="100%" 
+                height="400" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Lokasi LocalLift Laundry">
+            </iframe>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#0b1e4e] text-white pt-12 pb-6 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+            
+            <!-- Column 1: Brand -->
+            <div class="col-span-1 md:col-span-1">
+                <div class="flex items-center gap-3 mb-4">
+                    <img src="./img/locallift.png" alt="LocalLift Logo" class="w-10 h-10 object-contain">
+                    <span class="text-xl font-bold logo-gradient-text">LocalLift</span>
+                </div>
+                <p class="text-gray-300 text-xs">&copy; 2026 LocalLift Laundry. All rights reserved.</p>
+            </div>
+
+            <!-- Column 2: Layanan -->
+            <div>
+                <h4 class="font-bold text-sm uppercase tracking-wider mb-4 text-blue-200">LAYANAN</h4>
+                <ul class="space-y-2 text-sm text-gray-300">
+                    <li><a href="#" class="hover:text-white transition">Laundry Kiloan</a></li>
+                    <li><a href="#" class="hover:text-white transition">Laundry Satuan</a></li>
+                    <li><a href="#" class="hover:text-white transition">Cuci Sepatu</a></li>
+                    <li><a href="#" class="hover:text-white transition">Cuci Karpet</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Informasi -->
+            <div>
+                <h4 class="font-bold text-sm uppercase tracking-wider mb-4 text-blue-200">INFORMASI</h4>
+                <ul class="space-y-2 text-sm text-gray-300">
+                    <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+                    <li><a href="about.html" class="hover:text-white transition">About Us</a></li>
+                    <li><a href="service.html" class="hover:text-white transition">Services</a></li>
+                    <li><a href="#" class="hover:text-white transition">Promo</a></li>
+                    <li><a href="contact.html" class="hover:text-white transition">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 4: Jam Operasional -->
+            <div>
+                <h4 class="font-bold text-sm uppercase tracking-wider mb-4 text-blue-200">Jam Operasional</h4>
+                <p class="text-sm text-gray-300">08:00 - 20:00</p>
+            </div>
+
+        </div>
+        
+        <!-- Copyright Bottom -->
+        <div class="border-t border-blue-800 pt-6 text-center text-xs text-gray-500 md:hidden">
+            &copy; 2026 LocalLift Laundry. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Link ke file CSS Tailwind lokal Anda -->
+  <link href="./output.css" rel="stylesheet">
+  <!-- Font Awesome untuk Icon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    /* Custom font style */
+    body {
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    
+    /* Gradient Text untuk Logo LocalLift */
+    .logo-gradient-text {
+        background: linear-gradient(90deg, #0b265e 0%, #0b8ce0 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    /* Custom color untuk tombol order */
+    .btn-order {
+        background-color: #16255e;
+    }
+    .btn-order:hover {
+        background-color: #0d1942;
+    }
+    
+    /* Custom color untuk badge popular */
+    .badge-popular {
+        background-color: #2850e5;
+    }
+  </style>
+  
+  <title>Services - LocalLift Laundry</title>
+</head>
+<body class="bg-[#f8f9fa] text-gray-800 antialiased">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-sm py-4 px-6 md:px-12 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            
+            <!-- Logo -->
+            <div class="flex items-center gap-2">
+                <img src="./img/locallift.png" alt="LocalLift Logo" class="w-10 h-10 object-contain">
+                <span class="text-xl font-bold logo-gradient-text">LocalLift</span>
+            </div>
+
+            <!-- Menu Links (Hidden on mobile) -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
+                <a href="index.html" class="hover:text-blue-900 transition">Home</a>
+                <a href="about-us.html" class="hover:text-blue-900 transition">About Us</a>
+                <a href="service.html" class="text-blue-900 border-b-2 border-blue-900 pb-1 transition">Service</a>
+                <a href="promo.html" class="hover:text-blue-900 transition">Promo</a>
+                <!-- <a href="#" class="hover:text-blue-900 transition">Article</a> -->
+                <a href="contact.html" class="hover:text-blue-900 transition">Contact</a>
+            </div>
+
+            <!-- Call to Action -->
+            <div>
+                <a href="login.html" class="bg-[#16255e] text-white text-sm font-medium px-6 py-2.5 rounded-lg hover:bg-blue-900 transition shadow-md">
+                    Login/Register
+                </a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-gray-600 text-xl">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Our Featured Services Hero -->
+    <section class="bg-white py-16 md:py-20 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            
+            <!-- Text Content -->
+            <div>
+                <h1 class="text-4xl md:text-5xl font-bold text-[#0b1e4e] leading-tight mb-6">
+                    Our Featured Services
+                </h1>
+                <p class="text-gray-600 text-lg leading-relaxed">
+                    We provide a range of laundry services meeting the highest quality standards, using modern technology and eco-friendly detergent (MES) to care for your garments.
+                </p>
+            </div>
+
+            <!-- Image Content -->
+            <div class="relative">
+                <!-- Ganti src dengan gambar laundry Anda -->
+                <img src="./img/image3.png" 
+                     alt="Laundry Service" 
+                     class="w-full h-auto rounded-xl shadow-md object-cover">
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Grid Section -->
+    <section class="bg-[#f8f9fa] py-12 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- 1. Standard Economy -->
+            <div class="bg-white p-6 rounded-xl shadow-sm relative">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center text-blue-500 text-xl">
+                        <i class="fa-solid fa-shirt"></i>
+                    </div>
+                    <span class="bg-gray-100 text-gray-500 text-xs font-semibold px-3 py-1 rounded-full border border-gray-200">2-3 Days</span>
+                </div>
+                <h3 class="text-xl font-bold text-[#0b1e4e] mb-2">Standard Economy</h3>
+                <p class="text-sm text-gray-500 leading-relaxed mb-6 h-16">
+                    Daily wash and iron service for casual wear. A cost-effective solution delivering excellent results using eco-friendly MES detergent.
+                </p>
+                <div class="flex items-end justify-between mt-auto pt-4 border-t border-gray-100">
+                    <div>
+                        <p class="text-xs text-gray-400">Mulai dari</p>
+                        <p class="text-2xl font-bold text-[#0b1e4e]">Rp 8.000<span class="text-base font-normal text-gray-500">/kg</span></p>
+                    </div>
+                    <a href="#" class="btn-order text-white text-sm font-medium px-5 py-2 rounded-lg transition shadow-sm">Order now</a>
+                </div>
+            </div>
+
+            <!-- 2. Exclusive Package (With Popular Badge) -->
+            <div class="bg-white p-6 rounded-xl shadow-sm relative">
+                <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 badge-popular text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-sm">
+                    Terpopuler
+                </div>
+                <div class="flex justify-between items-start mb-4">
+                    <div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center text-blue-500 text-xl">
+                        <i class="fa-solid fa-gem"></i>
+                    </div>
+                    <span class="bg-gray-100 text-gray-500 text-xs font-semibold px-3 py-1 rounded-full border border-gray-200">1 Day / Express</span>
+                </div>
+                <h3 class="text-xl font-bold text-[#0b1e4e] mb-2">Exclusive Package</h3>
+                <p class="text-sm text-gray-500 leading-relaxed mb-6 h-16">
+                    Specialized care for suits, gowns, and delicate garments. Includes dry cleaning, targeted stain removal, and precision steam pressing.
+                </p>
+                <div class="flex items-end justify-between mt-auto pt-4 border-t border-gray-100">
+                    <div>
+                        <p class="text-xs text-gray-400">Mulai dari</p>
+                        <p class="text-2xl font-bold text-[#0b1e4e]">Rp 25.000<span class="text-base font-normal text-gray-500">/pcs</span></p>
+                    </div>
+                    <a href="#" class="btn-order text-white text-sm font-medium px-5 py-2 rounded-lg transition shadow-sm">Order now</a>
+                </div>
+            </div>
+
+            <!-- 3. Shoes Cleaning Service -->
+            <div class="bg-white p-6 rounded-xl shadow-sm relative">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center text-blue-500 text-xl">
+                        <i class="fa-solid fa-shoe-prints"></i>
+                    </div>
+                    <span class="bg-gray-100 text-gray-500 text-xs font-semibold px-3 py-1 rounded-full border border-gray-200">3-4 Days</span>
+                </div>
+                <h3 class="text-xl font-bold text-[#0b1e4e] mb-2">Shoes Cleaning Service</h3>
+                <p class="text-sm text-gray-500 leading-relaxed mb-6 h-16">
+                    Deep cleaning for various types of shoes (sneakers, canvas, suede). Uses unyellowing techniques and a special anti-bacterial deodorizer.
+                </p>
+                <div class="flex items-end justify-between mt-auto pt-4 border-t border-gray-100">
+                    <div>
+                        <p class="text-xs text-gray-400">Mulai dari</p>
+                        <p class="text-2xl font-bold text-[#0b1e4e]">Rp 35.000<span class="text-base font-normal text-gray-500">/pasang</span></p>
+                    </div>
+                    <a href="#" class="btn-order text-white text-sm font-medium px-5 py-2 rounded-lg transition shadow-sm">Order now</a>
+                </div>
+            </div>
+
+            <!-- 4. Baby Clothes -->
+            <div class="bg-white p-6 rounded-xl shadow-sm relative">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center text-blue-500 text-xl">
+                        <i class="fa-solid fa-baby"></i>
+                    </div>
+                    <span class="bg-gray-100 text-gray-500 text-xs font-semibold px-3 py-1 rounded-full border border-gray-200">2 days</span>
+                </div>
+                <h3 class="text-xl font-bold text-[#0b1e4e] mb-2">Baby Clothes</h3>
+                <p class="text-sm text-gray-500 leading-relaxed mb-6 h-16">
+                    Extra-gentle care for baby clothes. Uses a special hypoallergenic detergent that is safe for sensitive skin and free from chemical residues.
+                </p>
+                <div class="flex items-end justify-between mt-auto pt-4 border-t border-gray-100">
+                    <div>
+                        <p class="text-xs text-gray-400">Starting from</p>
+                        <p class="text-2xl font-bold text-[#0b1e4e]">Rp 12.000<span class="text-base font-normal text-gray-500">/kg</span></p>
+                    </div>
+                    <a href="#" class="btn-order text-white text-sm font-medium px-5 py-2 rounded-lg transition shadow-sm">Order now</a>
+                </div>
+            </div>
+
+            <!-- 5. Our Environmental Commitment (MES) - Spans 2 columns -->
+            <div class="bg-[#edf2fc] p-8 rounded-xl shadow-sm md:col-span-2 flex flex-col md:flex-row items-center gap-8 relative">
+                <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-green-500 text-2xl shadow-sm shrink-0">
+                    <i class="fa-solid fa-leaf"></i>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold text-[#0b1e4e] mb-3">Our Environmental Commitment (MES)</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        All our standard services use locally produced Methyl Ester Sulfonate (MES)-based detergent. This formulation not only delivers superior cleaning power but is also biodegradable, ensuring your clothes are clean without harming the surrounding aquatic environment.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#0b1e4e] text-white pt-12 pb-6 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+            
+            <!-- Column 1: Brand -->
+            <div class="col-span-1 md:col-span-1">
+                <div class="flex items-center gap-3 mb-4">
+                    <img src="./img/locallift.png" alt="LocalLift Logo" class="w-10 h-10 object-contain">
+                    <span class="text-xl font-bold logo-gradient-text">LocalLift</span>
+                </div>
+                <p class="text-gray-300 text-xs">&copy; 2026 LocalLift Laundry. All rights reserved.</p>
+            </div>
+
+            <!-- Column 2: Layanan -->
+            <div>
+                <h4 class="font-bold text-sm uppercase tracking-wider mb-4 text-blue-200">LAYANAN</h4>
+                <ul class="space-y-2 text-sm text-gray-300">
+                    <li><a href="#" class="hover:text-white transition">Laundry Kiloan</a></li>
+                    <li><a href="#" class="hover:text-white transition">Laundry Satuan</a></li>
+                    <li><a href="#" class="hover:text-white transition">Cuci Sepatu</a></li>
+                    <li><a href="#" class="hover:text-white transition">Cuci Karpet</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Informasi -->
+            <div>
+                <h4 class="font-bold text-sm uppercase tracking-wider mb-4 text-blue-200">INFORMASI</h4>
+                <ul class="space-y-2 text-sm text-gray-300">
+                    <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+                    <li><a href="about.html" class="hover:text-white transition">About Us</a></li>
+                    <li><a href="service.html" class="hover:text-white transition">Services</a></li>
+                    <li><a href="#" class="hover:text-white transition">Promo</a></li>
+                    <li><a href="#" class="hover:text-white transition">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 4: Jam Operasional -->
+            <div>
+                <h4 class="font-bold text-sm uppercase tracking-wider mb-4 text-blue-200">Jam Operasional</h4>
+                <p class="text-sm text-gray-300">08:00 - 20:00</p>
+            </div>
+
+        </div>
+        
+        <!-- Copyright Bottom -->
+        <div class="border-t border-blue-800 pt-6 text-center text-xs text-gray-500 md:hidden">
+            &copy; 2026 LocalLift Laundry. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+</html>

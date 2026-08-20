@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Link ke file CSS Tailwind lokal Anda -->
+  <link href="./output.css" rel="stylesheet">
+  <!-- Font Awesome untuk Icon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    /* Custom font style agar mirip dengan gambar */
+    body {
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .hero-bg {
+        background-color: #f8f9fa;
+    }
+    /* Gradient Text untuk Logo LocalLift */
+    .logo-gradient-text {
+        background: linear-gradient(90deg, #0b265e 0%, #0b8ce0 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+  </style>
+  
+  <title>LocalLift Laundry - Business Digital Transformation</title>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-sm py-4 px-6 md:px-12 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <!-- Logo -->
+            <!-- Logo -->
+            <div class="flex items-center gap-2">
+                <!-- Ganti 'logo.png' dengan path/url gambar logo Anda -->
+                <img src="./img/locallift.png" alt="LocalLift Logo" class="w-10 h-10 object-contain">
+                <!-- Teks LocalLift dengan warna logo (gradasi) -->
+                <span class="text-xl font-bold logo-gradient-text">LocalLift</span>
+            </div>
+
+            <!-- Menu Links (Hidden on mobile) -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
+                <a href="#" class="text-blue-900 border-b-2 border-blue-900 pb-1 transition">Home</a>
+                <a href="about-us.html" class="hover:text-blue-900 transition">About Us</a>
+                <a href="service.html" class="hover:text-blue-900 transition">Service</a>
+                <a href="promo.html" class="hover:text-blue-900 transition">Promo</a>
+                <!-- <a href="#" class="hover:text-blue-900 transition">Article</a> -->
+                <a href="contact.html" class="hover:text-blue-900 transition">Contact</a>
+            </div>
+
+            <!-- Call to Action -->
+            <div>
+                <a href="login.html" class="bg-[#1E2A5E] text-white text-sm font-medium px-6 py-2.5 rounded-lg hover:bg-blue-900 transition shadow-md">
+                    Login/Register
+                </a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-gray-600 text-xl">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="bg-[#f8f9fa] py-16 md:py-20 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+            <!-- Text Content -->
+            <div class="order-2 md:order-1">
+                <h1 class="text-4xl md:text-6xl font-bold text-[#0b1e4e] leading-tight mb-6">
+                    Business Digital Transformation <br>
+                    <span class="text-[#0b1e4e]">LocalLift Laundry</span>
+                </h1>
+                <p class="text-gray-600 text-lg mb-8 leading-relaxed">
+                    Kelola operasi dan kembangkan bisnis laundry Anda lebih efisien menggunakan platform terintegrasi kami. Praktis, andal, dan selalu hadir untuk Anda.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#" class="bg-[#1E2A5E] text-white px-8 py-3 rounded-lg hover:bg-blue-900 transition font-medium shadow-md">
+                        From now on
+                    </a>
+                    <a href="#" class="bg-white text-[#1E2A5E] border border-[#1E2A5E] px-8 py-3 rounded-lg hover:bg-gray-50 transition font-medium">
+                        Learn More
+                    </a>
+                </div>
+            </div>
+
+            <!-- Image Content -->
+            <div class="order-1 md:order-2 relative">
+                <!-- Placeholder untuk gambar. Ganti src jika Anda punya gambar sendiri. -->
+                <img src="./img/image.png" 
+                     alt="Laundry Digital Transformation" 
+                     class="w-full h-auto rounded-2xl shadow-xl object-cover">
+            </div>
+        </div>
+    </section>
+
+    <!-- Tracking Section -->
+    <section class="bg-white py-12 px-6 md:px-12 border-b border-gray-100">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-2xl md:text-3xl font-bold text-[#0b1e4e] mb-6">Check the status of your laundry</h2>
+            <div class="flex flex-col md:flex-row items-center justify-center gap-4 max-w-lg mx-auto">
+                <input type="text" placeholder="Enter Tracking Number..." 
+                       class="w-full md:w-3/4 border border-gray-300 rounded-lg px-5 py-3 focus:outline-none focus:ring-2 focus:ring-blue-900 transition shadow-sm">
+                <button class="bg-[#3346b2] text-white px-6 py-3 rounded-lg flex items-center gap-2 hover:bg-blue-800 transition w-full md:w-auto justify-center shadow-md">
+                    <i class="fa-solid fa-magnifying-glass"></i> Search
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Services -->
+    <section class="bg-[#f8f9fa] py-16 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-2xl md:text-3xl font-bold text-[#0b1e4e] text-center mb-10">Featured Services</h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Card 1 -->
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 hover:shadow-md transition duration-300">
+                    <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 mb-4">
+                        <i class="fa-solid fa-shirt"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800 mb-2">Standard Economy</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed">
+                        Laundry by-the-kilo service with a 3kg minimum, affordable pricing, and a 3-day turnaround.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 hover:shadow-md transition duration-300">
+                    <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 mb-4">
+                        <i class="fa-solid fa-box-open"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800 mb-2">Exclusive Package</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed">
+                        Separate and more thorough washing process with pre-wash. Includes stain removal service.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 hover:shadow-md transition duration-300">
+                    <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 mb-4">
+                        <i class="fa-solid fa-shoe-prints"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800 mb-2">Shoes Cleaning Service</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed">
+                        Cleaning services for suede, canvas, and leather shoes, as well as sole yellowing services.
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 hover:shadow-md transition duration-300">
+                    <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 mb-4">
+                        <i class="fa-solid fa-baby"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800 mb-2">Baby Clothes</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed">
+                        Special treatment involving a pre-wash and neutralization of detergent residues to ensure safety.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#0b1e4e] text-white pt-12 pb-6 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+            
+            <!-- Column 1: Brand -->
+            <div class="col-span-1 md:col-span-1">
+                <div class="flex items-center gap-3 mb-4">
+                     <div class="flex items-center gap-2">
+                <!-- Ganti 'logo.png' dengan path/url gambar logo Anda -->
+                <img src="./img/locallift.png" alt="LocalLift Logo" class="w-10 h-10 object-contain">
+                <!-- Teks LocalLift dengan warna logo (gradasi) -->
+                <span class="text-xl font-bold logo-gradient-text">LocalLift</span>
+            </div>
+
+                </div>
+                <p class="text-gray-300 text-xs">&copy; 2026 LocalLift Laundry. All rights reserved.</p>
+            </div>
+
+            <!-- Column 2: Layanan -->
+            <div>
+                <h4 class="font-bold text-sm uppercase tracking-wider mb-4 text-blue-200">Layanan</h4>
+                <ul class="space-y-2 text-sm text-gray-300">
+                    <li><a href="#" class="hover:text-white transition">Laundry Kiloan</a></li>
+                    <li><a href="#" class="hover:text-white transition">Laundry Satuan</a></li>
+                    <li><a href="#" class="hover:text-white transition">Cuci Sepatu</a></li>
+                    <li><a href="#" class="hover:text-white transition">Cuci Karpet</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Informasi -->
+            <div>
+                <h4 class="font-bold text-sm uppercase tracking-wider mb-4 text-blue-200">Informasi</h4>
+                <ul class="space-y-2 text-sm text-gray-300">
+                    <li><a href="#" class="hover:text-white transition">Home</a></li>
+                    <li><a href="#" class="hover:text-white transition">About Us</a></li>
+                    <li><a href="#" class="hover:text-white transition">Services</a></li>
+                    <li><a href="#" class="hover:text-white transition">Promo</a></li>
+                    <li><a href="#" class="hover:text-white transition">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 4: Jam Operasional -->
+            <div>
+                <h4 class="font-bold text-sm uppercase tracking-wider mb-4 text-blue-200">Jam Operasional</h4>
+                <p class="text-sm text-gray-300">08:00 - 20:00</p>
+            </div>
+
+        </div>
+        
+        <!-- Copyright Bottom (optional, for centering text if needed) -->
+        <div class="border-t border-blue-800 pt-6 text-center text-xs text-gray-500 md:hidden">
+            &copy; 2026 LocalLift Laundry. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Link ke file CSS Tailwind lokal Anda -->
+  <link href="./output.css" rel="stylesheet">
+  <!-- Font Awesome untuk Icon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    /* Custom font style */
+    body {
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    
+    /* Gradient Text untuk Logo LocalLift */
+    .logo-gradient-text {
+        background: linear-gradient(90deg, #0b265e 0%, #0b8ce0 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+  </style>
+  
+  <title>About Us - LocalLift Laundry</title>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-sm py-4 px-6 md:px-12 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            
+            <!-- Logo -->
+            <div class="flex items-center gap-2">
+                <!-- Pastikan logo.png ada di folder yang sama -->
+                <img src="/img/locallift.png" alt="LocalLift Logo" class="w-10 h-10 object-contain">
+                <span class="text-xl font-bold logo-gradient-text">LocalLift</span>
+            </div>
+
+            <!-- Menu Links (Hidden on mobile) -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
+                <a href="index.html" class="hover:text-blue-900 transition">Home</a>
+                <a href="about-us.html" class="text-blue-900 border-b-2 border-blue-900 pb-1 transition">About Us</a>
+                <a href="service.html" class="hover:text-blue-900 transition">Service</a>
+                <a href="promo.html" class="hover:text-blue-900 transition">Promo</a>
+                <!-- <a href="#" class="hover:text-blue-900 transition">Article</a> -->
+                <a href="contact.html" class="hover:text-blue-900 transition">Contact</a>
+            </div>
+
+            <!-- Call to Action -->
+            <div>
+                <a href="login.html" class="bg-[#1E2A5E] text-white text-sm font-medium px-6 py-2.5 rounded-lg hover:bg-blue-900 transition shadow-md">
+                    Login/Register
+                </a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-gray-600 text-xl">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- About Us Hero Section -->
+    <section class="bg-white py-16 md:py-24 px-6 md:px-12 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            
+            <!-- Text Content -->
+            <div>
+                <span class="text-blue-600 font-semibold text-sm uppercase tracking-wider mb-2 block">Tentang Kami</span>
+                <h1 class="text-4xl md:text-5xl font-bold text-[#0b1e4e] leading-tight mb-6">
+                    Mendorong Transformasi Digital <br>Bisnis Laundry Lokal
+                </h1>
+                <p class="text-gray-600 text-lg mb-6 leading-relaxed">
+                    LocalLift Laundry hadir sebagai solusi digital terintegrasi yang dirancang khusus untuk membantu pelaku UMKM laundry di Indonesia agar bisa naik kelas. Kami menggabungkan teknologi modern dengan pemahaman mendalam tentang kebutuhan pasar lokal.
+                </p>
+                <p class="text-gray-500 mb-8 leading-relaxed">
+                    Dengan platform kami, Anda dapat mengelola operasional, melacak pesanan pelanggan, hingga mengembangkan strategi pemasaran secara lebih efektif dan efisien. Bersama LocalLift, bisnis Anda siap melesat ke masa depan.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#" class="bg-[#1E2A5E] text-white px-8 py-3 rounded-lg hover:bg-blue-900 transition font-medium shadow-md">
+                        Mulai Sekarang
+                    </a>
+                    <a href="contact.html" class="bg-white text-[#1E2A5E] border border-[#1E2A5E] px-8 py-3 rounded-lg hover:bg-gray-50 transition font-medium">
+                        Hubungi Kami
+                    </a>
+                </div>
+            </div>
+
+            <!-- Image Content -->
+            <div class="relative">
+                <!-- Ilustrasi tim/teknologi. Silakan ganti src dengan gambar Anda -->
+                <img src="./img/image2.png" 
+                     alt="Tim LocalLift Laundry" 
+                     class="w-full h-auto rounded-2xl shadow-xl object-cover">
+            </div>
+        </div>
+    </section>
+
+    <!-- Visi & Misi Section -->
+    <section class="bg-[#f8f9fa] py-16 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-[#0b1e4e] mb-4">Visi & Misi Kami</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Berpegang teguh pada nilai-nilai kemajuan untuk mendukung pertumbuhan ekonomi lokal yang berkelanjutan.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Visi -->
+                <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-100">
+                    <div class="w-14 h-14 bg-blue-50 rounded-full flex items-center justify-center text-blue-600 text-2xl mb-4">
+                        <i class="fa-regular fa-eye"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-[#0b1e4e] mb-3">Visi</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Menjadi platform digital nomor satu yang memberdayakan ribuan pelaku usaha laundry lokal di Indonesia untuk berkembang pesat di era industri 4.0.
+                    </p>
+                </div>
+
+                <!-- Misi -->
+                <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-100">
+                    <div class="w-14 h-14 bg-blue-50 rounded-full flex items-center justify-center text-blue-600 text-2xl mb-4">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-[#0b1e4e] mb-3">Misi</h3>
+                    <ul class="text-gray-600 leading-relaxed space-y-2 list-disc list-inside">
+                        <li>Menyediakan teknologi manajemen bisnis yang mudah diakses dan digunakan.</li>
+                        <li>Meningkatkan efisiensi operasional laundry melalui sistem otomatisasi.</li>
+                        <li>Membangun ekosistem digital yang mendukung pertumbuhan UMKM berkelanjutan.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="bg-white py-16 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold text-[#0b1e4e] text-center mb-12">Mengapa Memilih LocalLift?</h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Value 1 -->
+                <div class="bg-[#f8f9fa] p-6 rounded-lg border border-gray-100 hover:shadow-lg transition duration-300 text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 text-2xl mx-auto mb-4">
+                        <i class="fa-solid fa-rocket"></i>
+                    </div>
+                    <h3 class="font-bold text-[#0b1e4e] mb-2">Inovasi Teknologi</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed">
+                        Sistem berbasis cloud yang selalu diperbarui untuk kebutuhan bisnis modern Anda.
+                    </p>
+                </div>
+
+                <!-- Value 2 -->
+                <div class="bg-[#f8f9fa] p-6 rounded-lg border border-gray-100 hover:shadow-lg transition duration-300 text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 text-2xl mx-auto mb-4">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <h3 class="font-bold text-[#0b1e4e] mb-2">Dukungan 24/7</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed">
+                        Tim customer service kami siap membantu Anda kapan saja, di mana saja.
+                    </p>
+                </div>
+
+                <!-- Value 3 -->
+                <div class="bg-[#f8f9fa] p-6 rounded-lg border border-gray-100 hover:shadow-lg transition duration-300 text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 text-2xl mx-auto mb-4">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3 class="font-bold text-[#0b1e4e] mb-2">Analitik Cerdas</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed">
+                        Pantau pertumbuhan bisnis Anda dengan laporan dan data real-time yang akurat.
+                    </p>
+                </div>
+
+                <!-- Value 4 -->
+                <div class="bg-[#f8f9fa] p-6 rounded-lg border border-gray-100 hover:shadow-lg transition duration-300 text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 text-2xl mx-auto mb-4">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                    </div>
+                    <h3 class="font-bold text-[#0b1e4e] mb-2">Ramah UMKM</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed">
+                        Harga terjangkau dan fitur yang disesuaikan dengan skala usaha kecil dan menengah.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#0b1e4e] text-white pt-12 pb-6 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+            
+            <!-- Column 1: Brand -->
+            <div class="col-span-1 md:col-span-1">
+                <div class="flex items-center gap-3 mb-4">
+                    <img src="./img/locallift.png" alt="LocalLift Logo" class="w-10 h-10 object-contain">
+                    <span class="text-xl font-bold logo-gradient-text">LocalLift</span>
+                </div>
+                <p class="text-gray-300 text-xs">&copy; 2026 LocalLift Laundry. All rights reserved.</p>
+            </div>
+
+            <!-- Column 2: Layanan -->
+            <div>
+                <h4 class="font-bold text-sm uppercase tracking-wider mb-4 text-blue-200">Layanan</h4>
+                <ul class="space-y-2 text-sm text-gray-300">
+                    <li><a href="#" class="hover:text-white transition">Laundry Kiloan</a></li>
+                    <li><a href="#" class="hover:text-white transition">Laundry Satuan</a></li>
+                    <li><a href="#" class="hover:text-white transition">Cuci Sepatu</a></li>
+                    <li><a href="#" class="hover:text-white transition">Cuci Karpet</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Informasi -->
+            <div>
+                <h4 class="font-bold text-sm uppercase tracking-wider mb-4 text-blue-200">Informasi</h4>
+                <ul class="space-y-2 text-sm text-gray-300">
+                    <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+                    <li><a href="about.html" class="hover:text-white transition">About Us</a></li>
+                    <li><a href="#" class="hover:text-white transition">Services</a></li>
+                    <li><a href="#" class="hover:text-white transition">Promo</a></li>
+                    <li><a href="#" class="hover:text-white transition">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 4: Jam Operasional -->
+            <div>
+                <h4 class="font-bold text-sm uppercase tracking-wider mb-4 text-blue-200">Jam Operasional</h4>
+                <p class="text-sm text-gray-300">08:00 - 20:00</p>
+            </div>
+
+        </div>
+        
+        <!-- Copyright Bottom -->
+        <div class="border-t border-blue-800 pt-6 text-center text-xs text-gray-500 md:hidden">
+            &copy; 2026 LocalLift Laundry. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="./output.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <title>Admin Dashboard - LocalLift</title>
+  
+  <style>
+    /* Smooth transition for sidebar */
+    .sidebar-transition { transition: all 0.3s ease-in-out; }
+    
+    /* Custom Scrollbar for table area */
+    .table-scroll::-webkit-scrollbar { height: 8px; width: 8px; }
+    .table-scroll::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 4px; }
+    .table-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    .table-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    /* Glassmorphism effect for mobile menu overlay */
+    .glass-overlay { background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(4px); }
+  </style>
+</head>
+<body class="bg-slate-50 text-gray-800 font-sans min-h-screen flex flex-col md:flex-row relative">
+
+  <!-- Mobile Menu Overlay -->
+  <div id="menuOverlay" class="fixed inset-0 glass-overlay z-20 hidden md:hidden" onclick="toggleSidebar()"></div>
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="sidebar-transition fixed inset-y-0 left-0 z-30 w-64 bg-[#0b1e4e] text-white flex flex-col transform -translate-x-full md:translate-x-0 md:relative md:z-10 shadow-2xl md:shadow-none h-screen overflow-y-auto">
+    <div class="p-6 flex items-center justify-between border-b border-blue-800/50">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center">
+            <i class="fa-solid fa-arrow-up-right-from-square text-blue-300 text-lg"></i>
+        </div>
+        <div>
+            <span class="text-xl font-bold tracking-wide">LocalLift</span>
+            <span class="block text-[10px] text-blue-300 font-medium tracking-wider uppercase">Admin Panel</span>
+        </div>
+      </div>
+      <button onclick="toggleSidebar()" class="md:hidden text-white hover:text-blue-300 text-xl"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <nav class="flex-1 px-4 py-6 space-y-2">
+      <p class="px-4 text-[10px] font-bold text-blue-300 uppercase tracking-widest mb-2">Menu Utama</p>
+      
+      <button onclick="switchPage('dashboard')" class="nav-btn w-full flex items-center gap-4 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 bg-blue-800/50 text-white shadow-md">
+        <i class="fa-solid fa-chart-pie w-5 text-center"></i> Dashboard
+      </button>
+      
+      <button onclick="switchPage('orders')" class="nav-btn w-full flex items-center gap-4 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 text-blue-100 hover:bg-blue-800/30 hover:text-white">
+        <i class="fa-solid fa-receipt w-5 text-center"></i> Kelola Pesanan
+      </button>
+
+      <button onclick="switchPage('promos')" class="nav-btn w-full flex items-center gap-4 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 text-blue-100 hover:bg-blue-800/30 hover:text-white">
+        <i class="fa-solid fa-tags w-5 text-center"></i> Kelola Promo
+      </button>
+
+      <!-- TAMBAHAN: BUTTON PROFILE -->
+      <button onclick="switchPage('profile')" class="nav-btn w-full flex items-center gap-4 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 text-blue-100 hover:bg-blue-800/30 hover:text-white">
+        <i class="fa-solid fa-user w-5 text-center"></i> Profile
+      </button>
+
+      <hr class="border-blue-800/50 my-4">
+
+      <button onclick="window.location.href='/index.html'" class="w-full flex items-center gap-4 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 text-blue-100/70 hover:bg-blue-800/30 hover:text-white mt-auto">
+        <i class="fa-solid fa-arrow-left w-5 text-center"></i> Kembali ke Web
+      </button>
+    </nav>
+    
+    <div class="p-4 border-t border-blue-800/50">
+        <div class="flex items-center gap-3 bg-blue-900/40 p-3 rounded-xl">
+            <div class="w-8 h-8 rounded-full bg-blue-400 flex items-center justify-center text-[#0b1e4e] font-bold">A</div>
+            <div class="flex-1">
+                <p class="text-xs font-semibold">Admin LocalLift</p>
+                <p class="text-[10px] text-blue-300">online</p>
+            </div>
+        </div>
+    </div>
+  </aside>
+
+  <!-- Main Content Wrapper -->
+  <main class="flex-1 flex flex-col h-screen md:h-auto overflow-hidden">
+    
+    <!-- Topbar -->
+    <header class="bg-white border-b border-gray-200 px-6 py-4 flex justify-between items-center shadow-sm sticky top-0 z-10">
+      <div class="flex items-center gap-4">
+        <button onclick="toggleSidebar()" class="text-gray-600 hover:text-[#0b1e4e] text-xl md:hidden"><i class="fa-solid fa-bars"></i></button>
+        <h2 id="pageTitle" class="text-xl font-bold text-[#0b1e4e] hidden md:block">Dashboard</h2>
+      </div>
+      
+      <div class="flex items-center gap-4 relative">
+        <!-- Ikon Lonceng -->
+        <div class="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center text-gray-500 cursor-pointer hover:bg-gray-200">
+            <i class="fa-regular fa-bell"></i>
+        </div>
+
+        <!-- Avatar User dengan Dropdown -->
+        <div class="relative">
+            <button id="avatarButton" onclick="toggleDropdown()" class="flex items-center gap-2 focus:outline-none hover:bg-gray-50 p-1.5 rounded-lg transition">
+                <div class="w-9 h-9 bg-[#0b1e4e] text-white rounded-full flex items-center justify-center font-bold text-sm shadow-sm">A</div>
+                <span class="hidden sm:block font-medium text-gray-700 text-sm">Halo, Admin</span>
+                <i class="fa-solid fa-chevron-down text-xs text-gray-400 hidden sm:block"></i>
+            </button>
+
+            <!-- DROPDOWN MENU -->
+            <div id="userDropdown" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-lg border border-gray-100 py-2 z-50">
+                <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition"><i class="fa-regular fa-user mr-2 text-gray-400"></i> Profile</a>
+                <hr class="my-1 border-gray-100">
+                <a href="/login.html" class="block px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition"><i class="fa-solid fa-arrow-right-from-bracket mr-2"></i> Logout</a>
+            </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dynamic Content Area (Scrollable) -->
+    <div class="flex-1 overflow-y-auto p-6 md:p-10 bg-slate-50 table-scroll">
+
+      <!-- ==================== PAGE: DASHBOARD ==================== -->
+      <div id="page-dashboard" class="page-content space-y-8">
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex items-center gap-4">
+                <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 text-xl"><i class="fa-solid fa-box"></i></div>
+                <div>
+                    <p class="text-xs font-medium text-gray-400 uppercase">Total Pesanan</p>
+                    <p id="statTotal" class="text-2xl font-bold text-[#0b1e4e]">0</p>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex items-center gap-4">
+                <div class="w-12 h-12 bg-green-50 rounded-xl flex items-center justify-center text-green-600 text-xl"><i class="fa-solid fa-check-circle"></i></div>
+                <div>
+                    <p class="text-xs font-medium text-gray-400 uppercase">Selesai</p>
+                    <p id="statDone" class="text-2xl font-bold text-green-600">0</p>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex items-center gap-4">
+                <div class="w-12 h-12 bg-yellow-50 rounded-xl flex items-center justify-center text-yellow-600 text-xl"><i class="fa-solid fa-spinner"></i></div>
+                <div>
+                    <p class="text-xs font-medium text-gray-400 uppercase">Dalam Proses</p>
+                    <p id="statProcess" class="text-2xl font-bold text-yellow-600">0</p>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex items-center gap-4">
+                <div class="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center text-red-600 text-xl"><i class="fa-solid fa-clock"></i></div>
+                <div>
+                    <p class="text-xs font-medium text-gray-400 uppercase">Baru (Antrean)</p>
+                    <p id="statNew" class="text-2xl font-bold text-red-600">0</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Orders Table -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+            <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                <h3 class="font-bold text-[#0b1e4e] text-lg">Pesanan Terbaru</h3>
+                <button onclick="switchPage('orders')" class="text-sm text-blue-600 hover:underline">Lihat Semua &rarr;</button>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left text-gray-600">
+                    <thead class="bg-gray-50 text-gray-500 font-medium">
+                        <tr>
+                            <th class="px-6 py-3">Pelanggan</th>
+                            <th class="px-6 py-3">Layanan</th>
+                            <th class="px-6 py-3">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dashboardRecentOrders" class="divide-y divide-gray-100"></tbody>
+                </table>
+            </div>
+        </div>
+      </div>
+
+      <!-- ==================== PAGE: ORDERS (CRUD TABLE) ==================== -->
+      <div id="page-orders" class="page-content hidden space-y-6">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
+            <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+                <div class="relative w-full sm:w-64">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm"></i>
+                    <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="Cari pelanggan..." class="w-full pl-9 pr-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-900 bg-gray-50">
+                </div>
+                <select id="filterStatus" onchange="filterTable()" class="px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-900 bg-gray-50">
+                    <option value="Semua">Semua Status</option>
+                    <option value="Baru">Baru</option>
+                    <option value="Proses">Proses</option>
+                    <option value="Selesai">Selesai</option>
+                </select>
+            </div>
+            <button onclick="openModal()" class="bg-[#16255e] text-white px-5 py-2.5 rounded-lg shadow hover:bg-blue-900 transition flex items-center gap-2 text-sm w-full sm:w-auto justify-center">
+                <i class="fa-solid fa-plus"></i> Tambah Pesanan
+            </button>
+        </div>
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left text-gray-600">
+                    <thead class="bg-gray-50 text-gray-500 font-medium border-b">
+                        <tr>
+                            <th class="px-6 py-4">ID</th>
+                            <th class="px-6 py-4">Pelanggan</th>
+                            <th class="px-6 py-4">Layanan</th>
+                            <th class="px-6 py-4">Berat</th>
+                            <th class="px-6 py-4">Status</th>
+                            <th class="px-6 py-4 text-center">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orderTableBody" class="divide-y divide-gray-100"></tbody>
+                </table>
+            </div>
+            <div id="emptyState" class="hidden py-12 text-center text-gray-400">
+                <i class="fa-regular fa-folder-open text-4xl mb-2 block opacity-50"></i>
+                Tidak ada data yang ditemukan.
+            </div>
+        </div>
+      </div>
+
+      <!-- ==================== PAGE: PROMOS (CRUD TABLE) ==================== -->
+      <div id="page-promos" class="page-content hidden space-y-6">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
+            <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+                <div class="relative w-full sm:w-64">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm"></i>
+                    <input type="text" id="promoSearchInput" onkeyup="filterPromoTable()" placeholder="Cari promo..." class="w-full pl-9 pr-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-900 bg-gray-50">
+                </div>
+            </div>
+            <button onclick="openPromoModal()" class="bg-[#16255e] text-white px-5 py-2.5 rounded-lg shadow hover:bg-blue-900 transition flex items-center gap-2 text-sm w-full sm:w-auto justify-center">
+                <i class="fa-solid fa-plus"></i> Tambah Promo
+            </button>
+        </div>
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left text-gray-600">
+                    <thead class="bg-gray-50 text-gray-500 font-medium border-b">
+                        <tr>
+                            <th class="px-6 py-4">ID</th>
+                            <th class="px-6 py-4">Nama Promo</th>
+                            <th class="px-6 py-4">Deskripsi</th>
+                            <th class="px-6 py-4">Diskon / Badge</th>
+                            <th class="px-6 py-4 text-center">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="promoTableBody" class="divide-y divide-gray-100"></tbody>
+                </table>
+            </div>
+            <div id="promoEmptyState" class="hidden py-12 text-center text-gray-400">
+                <i class="fa-regular fa-folder-open text-4xl mb-2 block opacity-50"></i>
+                Belum ada data promo.
+            </div>
+        </div>
+      </div>
+
+      <!-- ==================== PAGE: PROFILE (TAMBAHAN BARU) ==================== -->
+      <div id="page-profile" class="page-content hidden space-y-6">
+        <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 max-w-3xl mx-auto">
+            <h2 class="text-2xl font-bold text-[#0b1e4e] mb-6 border-b border-gray-100 pb-4">Profil Admin</h2>
+            
+            <div class="flex flex-col md:flex-row items-center gap-8 mb-8">
+                <div class="w-24 h-24 bg-[#0b1e4e] text-white rounded-full flex items-center justify-center text-3xl font-bold shadow-md">A</div>
+                <div>
+                    <h3 class="text-xl font-bold text-gray-800">Admin LocalLift</h3>
+                    <p class="text-gray-500">Super Administrator</p>
+                    <p class="text-sm text-gray-400 mt-1"><i class="fa-regular fa-envelope mr-2"></i> admin@gmail.com</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-500">Nama Lengkap</label>
+                    <p class="font-semibold text-gray-800 mt-1">Admin LocalLift</p>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-500">Email</label>
+                    <p class="font-semibold text-gray-800 mt-1">admin@gmail.com</p>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-500">Role</label>
+                    <p class="font-semibold text-gray-800 mt-1"><span class="bg-blue-100 text-blue-700 px-2 py-1 rounded text-xs">Administrator</span></p>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-500">Status</label>
+                    <p class="font-semibold text-green-600 mt-1"><i class="fa-solid fa-circle text-[8px] mr-1"></i> Online</p>
+                </div>
+            </div>
+            
+            <div class="mt-8 pt-6 border-t border-gray-100 flex gap-4">
+                <button class="bg-[#16255e] text-white px-6 py-2 rounded-lg hover:bg-blue-900 shadow-sm text-sm">Edit Profil</button>
+                <a href="/login.html" class="border border-red-300 text-red-600 px-6 py-2 rounded-lg hover:bg-red-50 transition text-sm">Logout</a>
+            </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ==================== MODAL FORM PESANAN ==================== -->
+  <div id="orderModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm transition-opacity duration-300">
+    <div class="bg-white max-w-lg w-full rounded-2xl shadow-2xl transform transition-all scale-100 overflow-hidden">
+      <div class="p-6 border-b border-gray-100 flex justify-between items-center bg-gray-50/50">
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600"><i class="fa-regular fa-pen-to-square"></i></div>
+            <h2 id="modalTitle" class="text-lg font-bold text-[#0b1e4e]">Form Pesanan</h2>
+        </div>
+        <button onclick="closeModal()" class="text-gray-400 hover:text-red-500 text-2xl transition">&times;</button>
+      </div>
+      <form id="orderForm" class="p-6 space-y-4">
+        <input type="hidden" id="editId">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+                <label class="block text-xs font-bold text-gray-600 mb-1 uppercase tracking-wider">Nama Pelanggan</label>
+                <input type="text" id="customerName" required placeholder="Masukkan nama" class="w-full border border-gray-200 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-900 outline-none bg-gray-50/50 transition">
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-gray-600 mb-1 uppercase tracking-wider">Berat (Kg)</label>
+                <input type="number" step="0.1" id="weight" required placeholder="0.0" class="w-full border border-gray-200 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-900 outline-none bg-gray-50/50 transition">
+            </div>
+        </div>
+        <div>
+            <label class="block text-xs font-bold text-gray-600 mb-1 uppercase tracking-wider">Jenis Layanan</label>
+            <select id="serviceType" required class="w-full border border-gray-200 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-900 outline-none bg-gray-50/50 transition">
+                <option value="Standard Economy">Standard Economy</option>
+                <option value="Exclusive Package">Exclusive Package</option>
+                <option value="Shoes Cleaning">Shoes Cleaning</option>
+                <option value="Baby Clothes">Baby Clothes</option>
+            </select>
+        </div>
+        <div>
+            <label class="block text-xs font-bold text-gray-600 mb-1 uppercase tracking-wider">Status Pengerjaan</label>
+            <select id="status" required class="w-full border border-gray-200 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-900 outline-none bg-gray-50/50 transition">
+                <option value="Baru">Baru (Antrean)</option>
+                <option value="Proses">Sedang Diproses</option>
+                <option value="Selesai">Selesai</option>
+            </select>
+        </div>
+        <div class="flex gap-3 pt-4 border-t border-gray-100 mt-4">
+            <button type="button" onclick="closeModal()" class="flex-1 bg-gray-100 text-gray-700 py-3 rounded-lg hover:bg-gray-200 transition font-medium">Batal</button>
+            <button type="submit" class="flex-1 bg-[#16255e] text-white py-3 rounded-lg hover:bg-blue-900 transition shadow-md font-medium">Simpan Data</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL FORM PROMO ==================== -->
+  <div id="promoModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm transition-opacity duration-300">
+    <div class="bg-white max-w-lg w-full rounded-2xl shadow-2xl transform transition-all scale-100 overflow-hidden">
+      <div class="p-6 border-b border-gray-100 flex justify-between items-center bg-gray-50/50">
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center text-red-600"><i class="fa-solid fa-tags"></i></div>
+            <h2 id="promoModalTitle" class="text-lg font-bold text-[#0b1e4e]">Form Promo</h2>
+        </div>
+        <button onclick="closePromoModal()" class="text-gray-400 hover:text-red-500 text-2xl transition">&times;</button>
+      </div>
+      <form id="promoForm" class="p-6 space-y-4">
+        <input type="hidden" id="promoEditId">
+        <div>
+            <label class="block text-xs font-bold text-gray-600 mb-1 uppercase tracking-wider">Nama Promo / Judul</label>
+            <input type="text" id="promoName" required placeholder="Contoh: Diskon Laundry Kiloan" class="w-full border border-gray-200 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-900 outline-none bg-gray-50/50 transition">
+        </div>
+        <div>
+            <label class="block text-xs font-bold text-gray-600 mb-1 uppercase tracking-wider">Deskripsi Promo</label>
+            <textarea id="promoDesc" required rows="2" placeholder="Deskripsikan promo Anda di sini..." class="w-full border border-gray-200 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-900 outline-none bg-gray-50/50 transition resize-none"></textarea>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+                <label class="block text-xs font-bold text-gray-600 mb-1 uppercase tracking-wider">Teks Diskon / Badge</label>
+                <input type="text" id="promoBadge" required placeholder="-30%, Buy 1 Get 1" class="w-full border border-gray-200 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-900 outline-none bg-gray-50/50 transition">
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-gray-600 mb-1 uppercase tracking-wider">Warna Badge</label>
+                <select id="promoBadgeColor" class="w-full border border-gray-200 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-900 outline-none bg-gray-50/50 transition">
+                    <option value="red">Merah (Diskon)</option>
+                    <option value="green">Hijau (Buy 1 Get 1)</option>
+                    <option value="blue">Biru (Free Ongkir)</option>
+                    <option value="orange">Oranye (Voucher)</option>
+                </select>
+            </div>
+        </div>
+        <div class="flex gap-3 pt-4 border-t border-gray-100 mt-4">
+            <button type="button" onclick="closePromoModal()" class="flex-1 bg-gray-100 text-gray-700 py-3 rounded-lg hover:bg-gray-200 transition font-medium">Batal</button>
+            <button type="submit" class="flex-1 bg-[#16255e] text-white py-3 rounded-lg hover:bg-blue-900 transition shadow-md font-medium">Simpan Data</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-6 right-6 transform translate-y-20 opacity-0 transition-all duration-500 z-50 bg-white shadow-xl rounded-xl border-l-4 border-green-500 p-4 flex items-center gap-4 max-w-sm w-full">
+    <div class="text-green-500 text-xl"><i class="fa-solid fa-circle-check"></i></div>
+    <div>
+        <h4 id="toastTitle" class="font-bold text-gray-800 text-sm">Berhasil!</h4>
+        <p id="toastMessage" class="text-gray-500 text-xs">Data telah disimpan.</p>
+    </div>
+    <button onclick="hideToast()" class="ml-auto text-gray-400 hover:text-gray-600"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // --- 1. DROPDOWN LOGOUT ---
+    function toggleDropdown() {
+        const dropdown = document.getElementById('userDropdown');
+        dropdown.classList.toggle('hidden');
+    }
+    // Tutup dropdown jika klik di luar area
+    window.addEventListener('click', function(e) {
+        const avatarBtn = document.getElementById('avatarButton');
+        const dropdown = document.getElementById('userDropdown');
+        if (!avatarBtn.contains(e.target) && !dropdown.contains(e.target)) {
+            dropdown.classList.add('hidden');
+        }
+    });
+
+    // --- 2. DATA MANAGEMENT PESANAN ---
+    function getOrders() {
+      const data = localStorage.getItem('localliftOrders');
+      if (data) return JSON.parse(data);
+      const defaultData = [
+        { id: 1001, customerName: "Budi Santoso", serviceType: "Standard Economy", weight: 3.5, status: "Selesai" },
+        { id: 1002, customerName: "Ani Wijaya", serviceType: "Exclusive Package", weight: 0, status: "Proses" },
+        { id: 1003, customerName: "Rina Marlina", serviceType: "Baby Clothes", weight: 2.0, status: "Baru" },
+        { id: 1004, customerName: "Dedi Kurniawan", serviceType: "Shoes Cleaning", weight: 0, status: "Selesai" }
+      ];
+      localStorage.setItem('localliftOrders', JSON.stringify(defaultData));
+      return defaultData;
+    }
+
+    function saveOrders(orders) {
+      localStorage.setItem('localliftOrders', JSON.stringify(orders));
+    }
+
+    // --- 3. DATA MANAGEMENT PROMO ---
+    function getPromos() {
+      const data = localStorage.getItem('localliftPromos');
+      if (data) return JSON.parse(data);
+      const defaultPromos = [
+        { id: 1, name: "Diskon Laundry Kiloan", desc: "Promo khusus untuk layanan laundry kiloan. Cuci lebih banyak, hemat lebih besar!", badge: "-30%", badgeColor: "red" },
+        { id: 2, name: "Buy 1 Get 1 Exclusive", desc: "Pesan layanan Exclusive Package, dapatkan 1 buah pakaian tambahan dicuci secara GRATIS!", badge: "Buy 1 Get 1", badgeColor: "green" },
+        { id: 3, name: "Voucher Anggota Baru", desc: "Daftar menjadi anggota LocalLift sekarang, dapatkan voucher diskon Rp 50.000 untuk layanan pertama Anda!", badge: "Voucher 50K", badgeColor: "orange" }
+      ];
+      localStorage.setItem('localliftPromos', JSON.stringify(defaultPromos));
+      return defaultPromos;
+    }
+
+    function savePromos(promos) {
+      localStorage.setItem('localliftPromos', JSON.stringify(promos));
+    }
+
+    // --- 4. TOAST SYSTEM ---
+    function showToast(title, message, isSuccess = true) {
+        const toast = document.getElementById('toast');
+        const titleEl = document.getElementById('toastTitle');
+        const msgEl = document.getElementById('toastMessage');
+        const icon = toast.querySelector('.text-xl');
+        
+        titleEl.innerText = title;
+        msgEl.innerText = message;
+        
+        if(isSuccess) {
+            toast.classList.remove('border-red-500');
+            toast.classList.add('border-green-500');
+            icon.className = 'text-green-500 text-xl fa-solid fa-circle-check';
+        } else {
+            toast.classList.remove('border-green-500');
+            toast.classList.add('border-red-500');
+            icon.className = 'text-red-500 text-xl fa-solid fa-circle-exclamation';
+        }
+
+        toast.classList.remove('translate-y-20', 'opacity-0');
+        setTimeout(() => { hideToast(); }, 3000);
+    }
+    function hideToast() {
+        document.getElementById('toast').classList.add('translate-y-20', 'opacity-0');
+    }
+
+    // --- 5. PAGE SWITCHING ---
+    function switchPage(page) {
+        // Update Title
+        const titles = { dashboard: 'Dashboard', orders: 'Kelola Pesanan', promos: 'Kelola Promo', profile: 'Profile' };
+        document.getElementById('pageTitle').innerText = titles[page] || 'Dashboard';
+
+        // Toggle Content
+        document.querySelectorAll('.page-content').forEach(el => el.classList.add('hidden'));
+        document.getElementById('page-' + page).classList.remove('hidden');
+
+        // Update Sidebar Active State
+        document.querySelectorAll('.nav-btn').forEach(el => {
+            el.classList.remove('bg-blue-800/50', 'text-white', 'shadow-md');
+            el.classList.add('text-blue-100');
+        });
+        // Highlight active button
+        const btns = document.querySelectorAll('.nav-btn');
+        btns.forEach(btn => {
+            if(btn.innerText.trim().startsWith(titles[page] || page)) {
+                btn.classList.remove('text-blue-100');
+                btn.classList.add('bg-blue-800/50', 'text-white', 'shadow-md');
+            }
+        });
+
+        // Render data
+        if(page === 'dashboard') renderDashboard();
+        if(page === 'orders') renderTable();
+        if(page === 'promos') renderPromoTable();
+
+        // Close sidebar on mobile after click
+        if(window.innerWidth < 768) toggleSidebar();
+    }
+
+    // --- 6. SIDEBAR TOGGLE ---
+    function toggleSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('menuOverlay');
+        if(window.innerWidth < 768) {
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        }
+    }
+
+    // --- 7. RENDER DASHBOARD ---
+    function renderDashboard() {
+        const orders = getOrders();
+        document.getElementById('statTotal').innerText = orders.length;
+        document.getElementById('statDone').innerText = orders.filter(o => o.status === 'Selesai').length;
+        document.getElementById('statProcess').innerText = orders.filter(o => o.status === 'Proses').length;
+        document.getElementById('statNew').innerText = orders.filter(o => o.status === 'Baru').length;
+
+        const recentBody = document.getElementById('dashboardRecentOrders');
+        const recentData = orders.slice(0, 4);
+        recentBody.innerHTML = '';
+        recentData.forEach(order => {
+            let badgeClass = 'bg-blue-100 text-blue-700';
+            if (order.status === 'Selesai') badgeClass = 'bg-green-100 text-green-700';
+            if (order.status === 'Proses') badgeClass = 'bg-yellow-100 text-yellow-700';
+            recentBody.innerHTML += `
+                <tr class="hover:bg-gray-50 transition">
+                    <td class="px-6 py-4 font-medium text-[#0b1e4e]">${order.customerName}</td>
+                    <td class="px-6 py-4 text-gray-500">${order.serviceType}</td>
+                    <td class="px-6 py-4">
+                        <span class="px-3 py-1 rounded-full text-xs font-medium ${badgeClass}">${order.status}</span>
+                    </td>
+                </tr>
+            `;
+        });
+    }
+
+    // --- 8. RENDER ORDERS TABLE ---
+    function renderTable() {
+        const orders = getOrders();
+        const tbody = document.getElementById('orderTableBody');
+        const emptyState = document.getElementById('emptyState');
+        tbody.innerHTML = '';
+
+        const searchVal = document.getElementById('searchInput').value.toLowerCase();
+        const statusVal = document.getElementById('filterStatus').value;
+        let filteredOrders = orders.filter(o => {
+            return o.customerName.toLowerCase().includes(searchVal) && (statusVal === 'Semua' || o.status === statusVal);
+        });
+
+        if (filteredOrders.length === 0) {
+            emptyState.classList.remove('hidden');
+            return;
+        }
+        emptyState.classList.add('hidden');
+
+        filteredOrders.forEach(order => {
+            let badgeClass = 'bg-blue-100 text-blue-700';
+            if (order.status === 'Selesai') badgeClass = 'bg-green-100 text-green-700';
+            if (order.status === 'Proses') badgeClass = 'bg-yellow-100 text-yellow-700';
+            tbody.innerHTML += `
+                <tr class="hover:bg-gray-50 transition">
+                    <td class="px-6 py-4 font-mono text-xs text-gray-400">#${order.id}</td>
+                    <td class="px-6 py-4 font-semibold text-[#0b1e4e]">${order.customerName}</td>
+                    <td class="px-6 py-4">${order.serviceType}</td>
+                    <td class="px-6 py-4">${order.weight > 0 ? order.weight + ' Kg' : '-'}</td>
+                    <td class="px-6 py-4">
+                        <span class="px-3 py-1 rounded-full text-xs font-medium ${badgeClass}">${order.status}</span>
+                    </td>
+                    <td class="px-6 py-4 flex justify-center gap-2">
+                        <button onclick="openModal(${order.id})" class="text-blue-600 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 p-2 rounded-lg transition"><i class="fa-regular fa-pen-to-square"></i></button>
+                        <button onclick="deleteOrder(${order.id})" class="text-red-600 hover:text-red-800 bg-red-50 hover:bg-red-100 p-2 rounded-lg transition"><i class="fa-regular fa-trash-can"></i></button>
+                    </td>
+                </tr>
+            `;
+        });
+    }
+
+    function filterTable() { renderTable(); }
+
+    // --- 9. CRUD FUNCTIONS PESANAN ---
+    function openModal(id = null) {
+        document.getElementById('orderModal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        if (id) {
+            document.getElementById('modalTitle').innerText = 'Edit Pesanan';
+            const orders = getOrders();
+            const order = orders.find(o => o.id === id);
+            document.getElementById('editId').value = order.id;
+            document.getElementById('customerName').value = order.customerName;
+            document.getElementById('serviceType').value = order.serviceType;
+            document.getElementById('weight').value = order.weight;
+            document.getElementById('status').value = order.status;
+        } else {
+            document.getElementById('modalTitle').innerText = 'Tambah Pesanan Baru';
+            document.getElementById('editId').value = '';
+            document.getElementById('orderForm').reset();
+        }
+    }
+
+    function closeModal() {
+        document.getElementById('orderModal').classList.add('hidden');
+        document.body.style.overflow = 'auto';
+    }
+
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const orders = getOrders();
+        const editId = document.getElementById('editId').value;
+        const newOrder = {
+            customerName: document.getElementById('customerName').value,
+            serviceType: document.getElementById('serviceType').value,
+            weight: parseFloat(document.getElementById('weight').value) || 0,
+            status: document.getElementById('status').value
+        };
+        if (editId) {
+            const index = orders.findIndex(o => o.id == editId);
+            orders[index] = { ...orders[index], ...newOrder };
+            saveOrders(orders);
+            showToast('Berhasil!', 'Data pesanan telah diperbarui.');
+        } else {
+            newOrder.id = Date.now();
+            orders.unshift(newOrder);
+            saveOrders(orders);
+            showToast('Berhasil!', 'Pesanan baru telah ditambahkan.');
+        }
+        closeModal();
+        if(document.getElementById('page-orders').classList.contains('hidden')) {
+            switchPage('orders');
+        } else {
+            renderTable();
+        }
+    });
+
+    function deleteOrder(id) {
+        if (!confirm('Yakin ingin menghapus pesanan ini?')) return;
+        let orders = getOrders();
+        orders = orders.filter(o => o.id !== id);
+        saveOrders(orders);
+        renderTable();
+        renderDashboard();
+        showToast('Dihapus!', 'Pesanan berhasil dihapus.');
+    }
+
+    // --- 10. RENDER PROMO TABLE ---
+    function renderPromoTable() {
+        const promos = getPromos();
+        const tbody = document.getElementById('promoTableBody');
+        const emptyState = document.getElementById('promoEmptyState');
+        tbody.innerHTML = '';
+        const searchVal = document.getElementById('promoSearchInput').value.toLowerCase();
+        let filteredPromos = promos.filter(p => p.name.toLowerCase().includes(searchVal));
+        if (filteredPromos.length === 0) {
+            emptyState.classList.remove('hidden');
+            return;
+        }
+        emptyState.classList.add('hidden');
+        const colorMap = {
+            'red': 'bg-red-500 text-white',
+            'green': 'bg-green-500 text-white',
+            'blue': 'bg-blue-500 text-white',
+            'orange': 'bg-orange-500 text-white'
+        };
+        filteredPromos.forEach(promo => {
+            tbody.innerHTML += `
+                <tr class="hover:bg-gray-50 transition">
+                    <td class="px-6 py-4 font-mono text-xs text-gray-400">#${promo.id}</td>
+                    <td class="px-6 py-4 font-semibold text-[#0b1e4e]">${promo.name}</td>
+                    <td class="px-6 py-4 text-gray-500 max-w-xs truncate">${promo.desc}</td>
+                    <td class="px-6 py-4">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold ${colorMap[promo.badgeColor] || 'bg-gray-500 text-white'}">
+                            ${promo.badge}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 flex justify-center gap-2">
+                        <button onclick="openPromoModal(${promo.id})" class="text-blue-600 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 p-2 rounded-lg transition"><i class="fa-regular fa-pen-to-square"></i></button>
+                        <button onclick="deletePromo(${promo.id})" class="text-red-600 hover:text-red-800 bg-red-50 hover:bg-red-100 p-2 rounded-lg transition"><i class="fa-regular fa-trash-can"></i></button>
+                    </td>
+                </tr>
+            `;
+        });
+    }
+
+    function filterPromoTable() { renderPromoTable(); }
+
+    // --- 11. CRUD FUNCTIONS PROMO ---
+    function openPromoModal(id = null) {
+        document.getElementById('promoModal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        if (id) {
+            document.getElementById('promoModalTitle').innerText = 'Edit Promo';
+            const promos = getPromos();
+            const promo = promos.find(p => p.id === id);
+            document.getElementById('promoEditId').value = promo.id;
+            document.getElementById('promoName').value = promo.name;
+            document.getElementById('promoDesc').value = promo.desc;
+            document.getElementById('promoBadge').value = promo.badge;
+            document.getElementById('promoBadgeColor').value = promo.badgeColor;
+        } else {
+            document.getElementById('promoModalTitle').innerText = 'Tambah Promo Baru';
+            document.getElementById('promoEditId').value = '';
+            document.getElementById('promoForm').reset();
+        }
+    }
+
+    function closePromoModal() {
+        document.getElementById('promoModal').classList.add('hidden');
+        document.body.style.overflow = 'auto';
+    }
+
+    document.getElementById('promoForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const promos = getPromos();
+        const editId = document.getElementById('promoEditId').value;
+        const newPromo = {
+            name: document.getElementById('promoName').value,
+            desc: document.getElementById('promoDesc').value,
+            badge: document.getElementById('promoBadge').value,
+            badgeColor: document.getElementById('promoBadgeColor').value
+        };
+        if (editId) {
+            const index = promos.findIndex(p => p.id == editId);
+            promos[index] = { ...promos[index], ...newPromo };
+            savePromos(promos);
+            showToast('Berhasil!', 'Data promo telah diperbarui.');
+        } else {
+            newPromo.id = Date.now();
+            promos.unshift(newPromo);
+            savePromos(promos);
+            showToast('Berhasil!', 'Promo baru telah ditambahkan.');
+        }
+        closePromoModal();
+        renderPromoTable();
+    });
+
+    function deletePromo(id) {
+        if (!confirm('Yakin ingin menghapus promo ini?')) return;
+        let promos = getPromos();
+        promos = promos.filter(p => p.id !== id);
+        savePromos(promos);
+        renderPromoTable();
+        showToast('Dihapus!', 'Promo berhasil dihapus.');
+    }
+
+    // --- 12. INIT ---
+    document.addEventListener('DOMContentLoaded', () => {
+        switchPage('dashboard');
+    });
+  </script>
+</body>
+</html>

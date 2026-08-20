@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Link ke file CSS Tailwind lokal Anda -->
+  <link href="./output.css" rel="stylesheet">
+  <!-- Font Awesome untuk Icon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    /* Custom font style */
+    body {
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    
+    /* Gradient Text untuk Logo LocalLift */
+    .logo-gradient-text {
+        background: linear-gradient(90deg, #0b265e 0%, #0b8ce0 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    /* Custom color untuk tombol login */
+    .btn-primary {
+        background-color: #16255e;
+    }
+    .btn-primary:hover {
+        background-color: #0d1942;
+    }
+  </style>
+  
+  <title>Login - LocalLift Laundry</title>
+</head>
+<body class="bg-[#f8f9fa] text-gray-800 min-h-screen flex items-center justify-center p-6">
+
+    <!-- Login Container -->
+    <div class="w-full max-w-5xl bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col md:flex-row">
+        
+        <!-- Left Side: Form -->
+        <div class="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-between">
+            
+            <!-- Header / Logo -->
+            <div>
+                <div class="flex items-center gap-2 mb-8">
+                    <!-- Ganti logo.png jika perlu -->
+                    <img src="./img/locallift.png" alt="LocalLift Logo" class="w-10 h-10 object-contain">
+                    <span class="text-xl font-bold logo-gradient-text">LocalLift</span>
+                </div>
+                
+                <h2 class="text-3xl font-bold text-[#0b1e4e] mb-2">Selamat Datang Kembali</h2>
+                <p class="text-gray-500 mb-8">Silakan masuk ke akun Anda untuk mengelola layanan laundry.</p>
+
+                <!-- Login Form -->
+                <form action="#" method="POST" class="space-y-5">
+                    <!-- Email Input -->
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Alamat Email</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+                                <i class="fa-regular fa-envelope"></i>
+                            </div>
+                            <input type="email" id="email" placeholder="contoh@email.com" required
+                                class="w-full border border-gray-300 rounded-lg pl-10 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-900 focus:border-transparent transition shadow-sm bg-gray-50">
+                        </div>
+                    </div>
+
+                    <!-- Password Input -->
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <label for="password" class="block text-sm font-medium text-gray-700">Kata Sandi</label>
+                            <a href="#" class="text-xs text-blue-600 hover:underline hover:text-blue-800">Lupa password?</a>
+                        </div>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+                                <i class="fa-solid fa-lock"></i>
+                            </div>
+                            <input type="password" id="password" placeholder="Masukkan kata sandi" required
+                                class="w-full border border-gray-300 rounded-lg pl-10 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-900 focus:border-transparent transition shadow-sm bg-gray-50">
+                        </div>
+                    </div>
+
+                    <!-- Remember Me -->
+                    <div class="flex items-center">
+                        <input id="remember-me" name="remember-me" type="checkbox" class="h-4 w-4 text-blue-900 focus:ring-blue-900 border-gray-300 rounded">
+                        <label for="remember-me" class="ml-2 block text-sm text-gray-700">Ingat saya</label>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="w-full btn-primary text-white font-medium py-3 rounded-lg transition shadow-md">
+                        Masuk ke Akun
+                    </button>
+                </form>
+            </div>
+
+            <!-- Footer Link -->
+            <div class="mt-8 text-center text-sm text-gray-500">
+                Belum punya akun? 
+                <a href="register.html" class="text-blue-900 font-semibold hover:underline">Daftar Sekarang</a>
+            </div>
+        </div>
+
+        <!-- Right Side: Image/Graphic -->
+        <div class="hidden md:flex w-1/2 bg-blue-50 items-center justify-center p-12 relative overflow-hidden">
+            <!-- Dekorasi background -->
+            <div class="absolute top-[-50px] right-[-50px] w-64 h-64 bg-blue-100 rounded-full opacity-50 blur-3xl"></div>
+            <div class="absolute bottom-[-50px] left-[-50px] w-64 h-64 bg-blue-100 rounded-full opacity-50 blur-3xl"></div>
+            
+            <div class="relative z-10 text-center">
+                <img src="./img/image_login.png" 
+                     alt="Laundry Illustration" 
+                     class="w-full max-w-sm mx-auto rounded-2xl shadow-lg mb-8 border-4 border-white">
+                
+                <h3 class="text-2xl font-bold text-[#0b1e4e] mb-2">Transformasi Digital</h3>
+                <p class="text-gray-500 max-w-xs mx-auto">Kelola bisnis laundry Anda dengan mudah dari mana saja melalui platform LocalLift.</p>
+            </div>
+        </div>
+        
+    </div>
+
+        <!-- JAVASCRIPT LOGIN -->
+    <script>
+        document.querySelector('form').addEventListener('submit', async function(e) {
+            e.preventDefault(); // Mencegah reload halaman
+
+            // Ambil data input
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            // Efek loading pada tombol
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerText;
+            submitBtn.innerText = "Memproses...";
+            submitBtn.disabled = true;
+
+            try {
+                // Mengirim data ke server lokal
+                const response = await fetch('http://localhost:8080/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    // --- LOGIN BERHASIL ---
+                    if (result.role === 'admin') {
+                        // Arahkan ke halaman Admin Dashboard
+                        window.location.href = '/admin.html';
+                    } else if (result.role === 'user') {
+                        // Arahkan ke halaman Utama Web
+                        window.location.href = '/index.html';
+                    }
+                } else {
+                    // --- LOGIN GAGAL ---
+                    alert(result.message); // Menampilkan pesan error dari server
+                }
+
+            } catch (error) {
+                console.error("Error:", error);
+                alert("Gagal terhubung ke server. Pastikan Anda sudah menjalankan 'node server.js'!");
+            } finally {
+                // Mengembalikan tombol ke kondisi awal
+                submitBtn.innerText = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
+
+</body>
+</html>
