@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -44,24 +44,23 @@
             <!-- Header / Logo -->
             <div>
                 <div class="flex items-center gap-2 mb-8">
-                    <!-- Ganti logo.png jika perlu -->
                     <img src="./img/locallift.png" alt="LocalLift Logo" class="w-10 h-10 object-contain">
                     <span class="text-xl font-bold logo-gradient-text">LocalLift</span>
                 </div>
                 
-                <h2 class="text-3xl font-bold text-[#0b1e4e] mb-2">Selamat Datang Kembali</h2>
-                <p class="text-gray-500 mb-8">Silakan masuk ke akun Anda untuk mengelola layanan laundry.</p>
+                <h2 class="text-3xl font-bold text-[#0b1e4e] mb-2">Welcome Back</h2>
+                <p class="text-gray-500 mb-8">Please log in to your account to manage laundry services.</p>
 
                 <!-- Login Form -->
                 <form action="#" method="POST" class="space-y-5">
                     <!-- Email Input -->
                     <div>
-                        <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Alamat Email</label>
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
                         <div class="relative">
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
                                 <i class="fa-regular fa-envelope"></i>
                             </div>
-                            <input type="email" id="email" placeholder="contoh@email.com" required
+                            <input type="email" id="email" placeholder="example@email.com" required
                                 class="w-full border border-gray-300 rounded-lg pl-10 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-900 focus:border-transparent transition shadow-sm bg-gray-50">
                         </div>
                     </div>
@@ -69,14 +68,14 @@
                     <!-- Password Input -->
                     <div>
                         <div class="flex justify-between items-center mb-1">
-                            <label for="password" class="block text-sm font-medium text-gray-700">Kata Sandi</label>
-                            <a href="#" class="text-xs text-blue-600 hover:underline hover:text-blue-800">Lupa password?</a>
+                            <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                            <a href="#" class="text-xs text-blue-600 hover:underline hover:text-blue-800">Forgot password?</a>
                         </div>
                         <div class="relative">
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
                                 <i class="fa-solid fa-lock"></i>
                             </div>
-                            <input type="password" id="password" placeholder="Masukkan kata sandi" required
+                            <input type="password" id="password" placeholder="Enter your password" required
                                 class="w-full border border-gray-300 rounded-lg pl-10 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-900 focus:border-transparent transition shadow-sm bg-gray-50">
                         </div>
                     </div>
@@ -84,20 +83,20 @@
                     <!-- Remember Me -->
                     <div class="flex items-center">
                         <input id="remember-me" name="remember-me" type="checkbox" class="h-4 w-4 text-blue-900 focus:ring-blue-900 border-gray-300 rounded">
-                        <label for="remember-me" class="ml-2 block text-sm text-gray-700">Ingat saya</label>
+                        <label for="remember-me" class="ml-2 block text-sm text-gray-700">Remember me</label>
                     </div>
 
                     <!-- Submit Button -->
                     <button type="submit" class="w-full btn-primary text-white font-medium py-3 rounded-lg transition shadow-md">
-                        Masuk ke Akun
+                        Sign In to Account
                     </button>
                 </form>
             </div>
 
             <!-- Footer Link -->
             <div class="mt-8 text-center text-sm text-gray-500">
-                Belum punya akun? 
-                <a href="register.html" class="text-blue-900 font-semibold hover:underline">Daftar Sekarang</a>
+                Don't have an account? 
+                <a href="register.html" class="text-blue-900 font-semibold hover:underline">Sign Up Now</a>
             </div>
         </div>
 
@@ -112,30 +111,30 @@
                      alt="Laundry Illustration" 
                      class="w-full max-w-sm mx-auto rounded-2xl shadow-lg mb-8 border-4 border-white">
                 
-                <h3 class="text-2xl font-bold text-[#0b1e4e] mb-2">Transformasi Digital</h3>
-                <p class="text-gray-500 max-w-xs mx-auto">Kelola bisnis laundry Anda dengan mudah dari mana saja melalui platform LocalLift.</p>
+                <h3 class="text-2xl font-bold text-[#0b1e4e] mb-2">Digital Transformation</h3>
+                <p class="text-gray-500 max-w-xs mx-auto">Manage your laundry business easily from anywhere through the LocalLift platform.</p>
             </div>
         </div>
         
     </div>
 
-        <!-- JAVASCRIPT LOGIN -->
+    <!-- JAVASCRIPT LOGIN -->
     <script>
         document.querySelector('form').addEventListener('submit', async function(e) {
-            e.preventDefault(); // Mencegah reload halaman
+            e.preventDefault(); // Prevent page reload
 
-            // Ambil data input
+            // Get input data
             const email = document.getElementById('email').value;
             const password = document.getElementById('password').value;
 
-            // Efek loading pada tombol
+            // Loading effect on button
             const submitBtn = this.querySelector('button[type="submit"]');
             const originalText = submitBtn.innerText;
-            submitBtn.innerText = "Memproses...";
+            submitBtn.innerText = "Processing...";
             submitBtn.disabled = true;
 
             try {
-                // Mengirim data ke server lokal
+                // Send data to local server
                 const response = await fetch('http://localhost:8080/api/login', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -145,24 +144,24 @@
                 const result = await response.json();
 
                 if (result.success) {
-                    // --- LOGIN BERHASIL ---
+                    // --- LOGIN SUCCESSFUL ---
                     if (result.role === 'admin') {
-                        // Arahkan ke halaman Admin Dashboard
+                        // Redirect to Admin Dashboard
                         window.location.href = '/admin.html';
                     } else if (result.role === 'user') {
-                        // Arahkan ke halaman Utama Web
+                        // Redirect to Main Website
                         window.location.href = '/index.html';
                     }
                 } else {
-                    // --- LOGIN GAGAL ---
-                    alert(result.message); // Menampilkan pesan error dari server
+                    // --- LOGIN FAILED ---
+                    alert(result.message); // Display error message from server
                 }
 
             } catch (error) {
                 console.error("Error:", error);
-                alert("Gagal terhubung ke server. Pastikan Anda sudah menjalankan 'node server.js'!");
+                alert("Failed to connect to the server. Make sure you have run 'node server.js'!");
             } finally {
-                // Mengembalikan tombol ke kondisi awal
+                // Reset button to its original state
                 submitBtn.innerText = originalText;
                 submitBtn.disabled = false;
             }
