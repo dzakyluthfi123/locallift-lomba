@@ -3,37 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Link ke file CSS Tailwind lokal Anda -->
   <link href="./output.css" rel="stylesheet">
-  <!-- Font Awesome untuk Icon -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
   <style>
-    /* Custom font style */
-    body {
-        font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    }
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .logo-gradient-text { background: linear-gradient(90deg, #0b265e 0%, #0b8ce0 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .btn-order { background-color: #16255e; }
+    .btn-order:hover { background-color: #0d1942; }
+    .badge-popular { background-color: #2850e5; }
     
-    /* Gradient Text untuk Logo LocalLift */
-    .logo-gradient-text {
-        background: linear-gradient(90deg, #0b265e 0%, #0b8ce0 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-    }
-
-    /* Custom color untuk tombol order */
-    .btn-order {
-        background-color: #16255e;
-    }
-    .btn-order:hover {
-        background-color: #0d1942;
-    }
-    
-    /* Custom color untuk badge popular */
-    .badge-popular {
-        background-color: #2850e5;
-    }
+    /* Style untuk harga coret & diskon */
+    .price-crossed { text-decoration: line-through; color: #9ca3af; font-size: 0.875rem; }
+    .price-normal { font-size: 0.875rem; color: #374151; } /* Teks harga normal yang tersembunyi */
+    .discounted-price { color: #dc2626; font-weight: bold; }
   </style>
   
   <title>Services - LocalLift Laundry</title>
@@ -43,14 +26,7 @@
     <!-- Navbar -->
     <nav class="bg-white shadow-sm py-4 px-6 md:px-12 sticky top-0 z-50">
         <div class="max-w-7xl mx-auto flex justify-between items-center">
-            
-            <!-- Logo -->
-            <div class="flex items-center gap-2">
-                <img src="./img/locallift.png" alt="LocalLift Logo" class="w-10 h-10 object-contain">
-                <span class="text-xl font-bold logo-gradient-text">LocalLift</span>
-            </div>
-
-            <!-- Menu Links (Hidden on mobile) -->
+            <div class="flex items-center gap-2"><img src="./img/locallift.png" alt="LocalLift Logo" class="w-10 h-10 object-contain"><span class="text-xl font-bold logo-gradient-text">LocalLift</span></div>
             <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
                 <a href="index.html" class="hover:text-blue-900 transition">Home</a>
                 <a href="about-us.html" class="hover:text-blue-900 transition">About Us</a>
@@ -58,41 +34,19 @@
                 <a href="promo.html" class="hover:text-blue-900 transition">Promo</a>
                 <a href="contact.html" class="hover:text-blue-900 transition">Contact</a>
             </div>
-
-            <!-- Call to Action -->
-            <div>
-                <a href="login.html" class="bg-[#16255e] text-white text-sm font-medium px-6 py-2.5 rounded-lg hover:bg-blue-900 transition shadow-md">
-                    Login/Register
-                </a>
-            </div>
-            
-            <!-- Mobile Menu Button -->
-            <button class="md:hidden text-gray-600 text-xl">
-                <i class="fa-solid fa-bars"></i>
-            </button>
+            <div><a href="login.html" class="bg-[#16255e] text-white text-sm font-medium px-6 py-2.5 rounded-lg hover:bg-blue-900 transition shadow-md">Login/Register</a></div>
+            <button class="md:hidden text-gray-600 text-xl"><i class="fa-solid fa-bars"></i></button>
         </div>
     </nav>
 
     <!-- Our Featured Services Hero -->
     <section class="bg-white py-16 md:py-20 px-6 md:px-12">
         <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-            
-            <!-- Text Content -->
             <div>
-                <h1 class="text-4xl md:text-5xl font-bold text-[#0b1e4e] leading-tight mb-6">
-                    Our Featured Services
-                </h1>
-                <p class="text-gray-600 text-lg leading-relaxed">
-                    We provide a range of laundry services meeting the highest quality standards, using modern technology and eco-friendly detergent (MES) to care for your garments.
-                </p>
+                <h1 class="text-4xl md:text-5xl font-bold text-[#0b1e4e] leading-tight mb-6">Our Featured Services</h1>
+                <p class="text-gray-600 text-lg leading-relaxed">We provide a range of laundry services meeting the highest quality standards, using modern technology and eco-friendly detergent (MES) to care for your garments.</p>
             </div>
-
-            <!-- Image Content -->
-            <div class="relative">
-                <img src="./img/image3.png" 
-                     alt="Laundry Service" 
-                     class="w-full h-auto rounded-xl shadow-md object-cover">
-            </div>
+            <div class="relative"><img src="./img/image3.png" alt="Laundry Service" class="w-full h-auto rounded-xl shadow-md object-cover"></div>
         </div>
     </section>
 
@@ -100,103 +54,113 @@
     <section class="bg-[#f8f9fa] py-12 px-6 md:px-12">
         <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-            <!-- 1. Standard Economy -->
-            <div class="bg-white p-6 rounded-xl shadow-sm relative">
+            <!-- 1. Standard Economy (ID: 1) -->
+            <div class="bg-white p-6 rounded-xl shadow-sm relative" id="service-1">
                 <div class="flex justify-between items-start mb-4">
-                    <div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center text-blue-500 text-xl">
-                        <i class="fa-solid fa-shirt"></i>
-                    </div>
+                    <div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center text-blue-500 text-xl"><i class="fa-solid fa-shirt"></i></div>
                     <span class="bg-gray-100 text-gray-500 text-xs font-semibold px-3 py-1 rounded-full border border-gray-200">2-3 Days</span>
                 </div>
                 <h3 class="text-xl font-bold text-[#0b1e4e] mb-2">Standard Economy</h3>
-                <p class="text-sm text-gray-500 leading-relaxed mb-6 h-16">
-                    Daily wash and iron service for casual wear. A cost-effective solution delivering excellent results using eco-friendly MES detergent.
-                </p>
-                <div class="flex items-end justify-between mt-auto pt-4 border-t border-gray-100">
+                <p class="text-sm text-gray-500 leading-relaxed mb-4">Daily wash and iron service for casual wear. A cost-effective solution delivering excellent results using eco-friendly MES detergent.</p>
+                <div class="space-y-2 mb-6">
+                    <div class="flex items-center gap-3 text-sm text-gray-700"><div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center text-green-600 text-xs"><i class="fa-solid fa-check"></i></div><span>Cuci + kering + lipat</span></div>
+                    <div class="flex items-center gap-3 text-sm text-gray-700"><div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center text-green-600 text-xs"><i class="fa-solid fa-check"></i></div><span>Deterjen eco pohon</span></div>
+                    <div class="flex items-center gap-3 text-sm text-gray-700"><div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center text-green-600 text-xs"><i class="fa-solid fa-check"></i></div><span>Min. order 3 kg</span></div>
+                </div>
+                <div class="flex items-end justify-between mt-auto pt-4 border-t border-gray-100" id="price-box-1">
                     <div>
                         <p class="text-xs text-gray-400">Starting from</p>
-                        <p class="text-2xl font-bold text-[#0b1e4e]">Rp 8.000<span class="text-base font-normal text-gray-500">/kg</span></p>
+                        <!-- Harga Coret (awalnya tersembunyi via JS, tapi strukturnya sudah ada) -->
+                        <!-- <p class="text-sm text-gray-400 price-crossed" id="orig-price-1">Rp 8.000/kg</p> -->
+                        <!-- Harga Diskon / Harga Normal Awal -->
+                        <p class="text-2xl font-bold text-[#0b1e4e]" id="new-price-1">Rp 8.000<span class="text-base font-normal text-gray-500">/kg</span></p>
                     </div>
-                    <a href="#" class="btn-order text-white text-sm font-medium px-5 py-2 rounded-lg transition shadow-sm">Order now</a>
+                    <a href="detail-standard-economy.html" class="btn-order text-white text-sm font-medium px-5 py-2 rounded-lg transition shadow-sm" id="btn-1">Order now</a>
                 </div>
             </div>
 
-            <!-- 2. Exclusive Package (With Popular Badge) -->
-            <div class="bg-white p-6 rounded-xl shadow-sm relative">
-                <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 badge-popular text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-sm">
-                    Most Popular
-                </div>
+            <!-- 2. Exclusive Package (ID: 2) -->
+            <div class="bg-white p-6 rounded-xl shadow-sm relative" id="service-2">
+                <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 badge-popular text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-sm">Most Popular</div>
                 <div class="flex justify-between items-start mb-4">
-                    <div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center text-blue-500 text-xl">
-                        <i class="fa-solid fa-gem"></i>
-                    </div>
+                    <div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center text-blue-500 text-xl"><i class="fa-solid fa-gem"></i></div>
                     <span class="bg-gray-100 text-gray-500 text-xs font-semibold px-3 py-1 rounded-full border border-gray-200">1 Day / Express</span>
                 </div>
                 <h3 class="text-xl font-bold text-[#0b1e4e] mb-2">Exclusive Package</h3>
-                <p class="text-sm text-gray-500 leading-relaxed mb-6 h-16">
-                    Specialized care for suits, gowns, and delicate garments. Includes dry cleaning, targeted stain removal, and precision steam pressing.
-                </p>
-                <div class="flex items-end justify-between mt-auto pt-4 border-t border-gray-100">
+                <p class="text-sm text-gray-500 leading-relaxed mb-4">Specialized care for suits, gowns, and delicate garments. Includes dry cleaning, targeted stain removal, and precision steam pressing.</p>
+                <div class="space-y-2 mb-6">
+                    <div class="flex items-center gap-3 text-sm text-gray-700"><div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center text-green-600 text-xs"><i class="fa-solid fa-check"></i></div><span>Cuci + kering + lipat</span></div>
+                    <div class="flex items-center gap-3 text-sm text-gray-700"><div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center text-green-600 text-xs"><i class="fa-solid fa-check"></i></div><span>Deterjen eco pohon</span></div>
+                    <div class="flex items-center gap-3 text-sm text-gray-700"><div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center text-green-600 text-xs"><i class="fa-solid fa-check"></i></div><span>Gratis antar jemput</span></div>
+                    <div class="flex items-center gap-3 text-sm text-gray-700"><div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center text-green-600 text-xs"><i class="fa-solid fa-check"></i></div><span>Prioritas Antrian</span></div>
+                    <div class="flex items-center gap-3 text-sm text-gray-700"><div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center text-green-600 text-xs"><i class="fa-solid fa-check"></i></div><span>Min. order 4 kg</span></div>
+                </div>
+                <div class="flex items-end justify-between mt-auto pt-4 border-t border-gray-100" id="price-box-2">
                     <div>
                         <p class="text-xs text-gray-400">Starting from</p>
-                        <p class="text-2xl font-bold text-[#0b1e4e]">Rp 25.000<span class="text-base font-normal text-gray-500">/pcs</span></p>
+                        <!-- <p class="text-sm text-gray-400 price-crossed" id="orig-price-2">Rp 25.000/pcs</p> -->
+                        <p class="text-2xl font-bold text-[#0b1e4e]" id="new-price-2">Rp 25.000<span class="text-base font-normal text-gray-500">/pcs</span></p>
                     </div>
-                    <a href="#" class="btn-order text-white text-sm font-medium px-5 py-2 rounded-lg transition shadow-sm">Order now</a>
+                    <a href="detail-exclusive-package.html" class="btn-order text-white text-sm font-medium px-5 py-2 rounded-lg transition shadow-sm" id="btn-2">Order now</a>
                 </div>
             </div>
 
-            <!-- 3. Shoes Cleaning Service -->
-            <div class="bg-white p-6 rounded-xl shadow-sm relative">
+            <!-- 3. Shoes Cleaning Service (ID: 3) -->
+            <div class="bg-white p-6 rounded-xl shadow-sm relative" id="service-3">
                 <div class="flex justify-between items-start mb-4">
-                    <div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center text-blue-500 text-xl">
-                        <i class="fa-solid fa-shoe-prints"></i>
-                    </div>
-                    <span class="bg-gray-100 text-gray-500 text-xs font-semibold px-3 py-1 rounded-full border border-gray-200">3-4 Days</span>
+                    <div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center text-blue-500 text-xl"><i class="fa-solid fa-shoe-prints"></i></div>
+                    <span class="bg-gray-100 text-gray-500 text-xs font-semibold px-3 py-1 rounded-full border border-gray-200">3-4 Hari</span>
                 </div>
                 <h3 class="text-xl font-bold text-[#0b1e4e] mb-2">Shoes Cleaning Service</h3>
-                <p class="text-sm text-gray-500 leading-relaxed mb-6 h-16">
-                    Deep cleaning for various types of shoes (sneakers, canvas, suede). Uses unyellowing techniques and a special anti-bacterial deodorizer.
-                </p>
-                <div class="flex items-end justify-between mt-auto pt-4 border-t border-gray-100">
+                <p class="text-sm text-gray-500 leading-relaxed mb-4">Pembersihan mendalam untuk berbagai jenis sepatu (sneakers, kanvas, suede). Menggunakan teknik anti-kuning dan penghilang bau bakteri khusus.</p>
+                <div class="space-y-2 mb-6">
+                    <div class="flex items-center gap-3 text-sm text-gray-700"><div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center text-green-600 text-xs"><i class="fa-solid fa-check"></i></div><span>Pembersihan menyeluruh + sikat</span></div>
+                    <div class="flex items-center gap-3 text-sm text-gray-700"><div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center text-green-600 text-xs"><i class="fa-solid fa-check"></i></div><span>Penghilang bau & antibakteri</span></div>
+                    <div class="flex items-center gap-3 text-sm text-gray-700"><div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center text-green-600 text-xs"><i class="fa-solid fa-check"></i></div><span>Perawatan anti kuning</span></div>
+                    <div class="flex items-center gap-3 text-sm text-gray-700"><div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center text-green-600 text-xs"><i class="fa-solid fa-check"></i></div><span>Termasuk peregangan & pengeringan</span></div>
+                    <div class="flex items-center gap-3 text-sm text-gray-700"><div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center text-green-600 text-xs"><i class="fa-solid fa-check"></i></div><span>Gratis antar jemput</span></div>
+                </div>
+                <div class="flex items-end justify-between mt-auto pt-4 border-t border-gray-100" id="price-box-3">
                     <div>
-                        <p class="text-xs text-gray-400">Starting from</p>
-                        <p class="text-2xl font-bold text-[#0b1e4e]">Rp 35.000<span class="text-base font-normal text-gray-500">/pair</span></p>
+                        <p class="text-xs text-gray-400">Mulai dari</p>
+                        <!-- <p class="text-sm text-gray-400 price-crossed" id="orig-price-3">Rp 35.000/pasang</p> -->
+                        <p class="text-2xl font-bold text-[#0b1e4e]" id="new-price-3">Rp 35.000<span class="text-base font-normal text-gray-500">/pasang</span></p>
                     </div>
-                    <a href="#" class="btn-order text-white text-sm font-medium px-5 py-2 rounded-lg transition shadow-sm">Order now</a>
+                    <a href="detail-shoes-cleaning.html" class="btn-order text-white text-sm font-medium px-5 py-2 rounded-lg transition shadow-sm" id="btn-3">Order now</a>
                 </div>
             </div>
 
-            <!-- 4. Baby Clothes -->
-            <div class="bg-white p-6 rounded-xl shadow-sm relative">
+            <!-- 4. Baby Clothes (ID: 4) -->
+            <div class="bg-white p-6 rounded-xl shadow-sm relative" id="service-4">
                 <div class="flex justify-between items-start mb-4">
-                    <div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center text-blue-500 text-xl">
-                        <i class="fa-solid fa-baby"></i>
-                    </div>
-                    <span class="bg-gray-100 text-gray-500 text-xs font-semibold px-3 py-1 rounded-full border border-gray-200">2 days</span>
+                    <div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center text-blue-500 text-xl"><i class="fa-solid fa-baby"></i></div>
+                    <span class="bg-gray-100 text-gray-500 text-xs font-semibold px-3 py-1 rounded-full border border-gray-200">2 hari</span>
                 </div>
                 <h3 class="text-xl font-bold text-[#0b1e4e] mb-2">Baby Clothes</h3>
-                <p class="text-sm text-gray-500 leading-relaxed mb-6 h-16">
-                    Extra-gentle care for baby clothes. Uses a special hypoallergenic detergent that is safe for sensitive skin and free from chemical residues.
-                </p>
-                <div class="flex items-end justify-between mt-auto pt-4 border-t border-gray-100">
+                <p class="text-sm text-gray-500 leading-relaxed mb-4">Perawatan ekstra lembut untuk pakaian bayi. Menggunakan deterjen hipoalergenik khusus yang aman untuk kulit sensitif dan bebas dari residu bahan kimia.</p>
+                <div class="space-y-2 mb-6">
+                    <div class="flex items-center gap-3 text-sm text-gray-700"><div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center text-green-600 text-xs"><i class="fa-solid fa-check"></i></div><span>Deterjen hipoalergenik</span></div>
+                    <div class="flex items-center gap-3 text-sm text-gray-700"><div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center text-green-600 text-xs"><i class="fa-solid fa-check"></i></div><span>Bebas residu kimia</span></div>
+                    <div class="flex items-center gap-3 text-sm text-gray-700"><div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center text-green-600 text-xs"><i class="fa-solid fa-check"></i></div><span>Cuci tangan & lembut</span></div>
+                    <div class="flex items-center gap-3 text-sm text-gray-700"><div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center text-green-600 text-xs"><i class="fa-solid fa-check"></i></div><span>Sterilisasi & anti bakteri</span></div>
+                    <div class="flex items-center gap-3 text-sm text-gray-700"><div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center text-green-600 text-xs"><i class="fa-solid fa-check"></i></div><span>Gratis antar jemput</span></div>
+                </div>
+                <div class="flex items-end justify-between mt-auto pt-4 border-t border-gray-100" id="price-box-4">
                     <div>
-                        <p class="text-xs text-gray-400">Starting from</p>
-                        <p class="text-2xl font-bold text-[#0b1e4e]">Rp 12.000<span class="text-base font-normal text-gray-500">/kg</span></p>
+                        <p class="text-xs text-gray-400">Mulai dari</p>
+                        <!-- <p class="text-sm text-gray-400 price-crossed" id="orig-price-4">Rp 12.000/kg</p> -->
+                        <p class="text-2xl font-bold text-[#0b1e4e]" id="new-price-4">Rp 12.000<span class="text-base font-normal text-gray-500">/kg</span></p>
                     </div>
-                    <a href="#" class="btn-order text-white text-sm font-medium px-5 py-2 rounded-lg transition shadow-sm">Order now</a>
+                    <a href="detail-baby-clothes.html" class="btn-order text-white text-sm font-medium px-5 py-2 rounded-lg transition shadow-sm" id="btn-4">Order now</a>
                 </div>
             </div>
 
             <!-- 5. Our Environmental Commitment (MES) - Spans 2 columns -->
             <div class="bg-[#edf2fc] p-8 rounded-xl shadow-sm md:col-span-2 flex flex-col md:flex-row items-center gap-8 relative">
-                <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-green-500 text-2xl shadow-sm shrink-0">
-                    <i class="fa-solid fa-leaf"></i>
-                </div>
+                <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-green-500 text-2xl shadow-sm shrink-0"><i class="fa-solid fa-leaf"></i></div>
                 <div>
                     <h3 class="text-2xl font-bold text-[#0b1e4e] mb-3">Our Environmental Commitment (MES)</h3>
-                    <p class="text-gray-600 leading-relaxed">
-                        All our standard services use locally produced Methyl Ester Sulfonate (MES)-based detergent. This formulation not only delivers superior cleaning power but is also biodegradable, ensuring your clothes are clean without harming the surrounding aquatic environment.
-                    </p>
+                    <p class="text-gray-600 leading-relaxed">All our standard services use locally produced Methyl Ester Sulfonate (MES)-based detergent. This formulation not only delivers superior cleaning power but is also biodegradable, ensuring your clothes are clean without harming the surrounding aquatic environment.</p>
                 </div>
             </div>
 
@@ -206,17 +170,10 @@
     <!-- Footer -->
     <footer class="bg-[#0b1e4e] text-white pt-12 pb-6 px-6 md:px-12">
         <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 mb-12">
-            
-            <!-- Column 1: Brand -->
             <div class="col-span-1 md:col-span-1">
-                <div class="flex items-center gap-3 mb-4">
-                    <img src="./img/locallift.png" alt="LocalLift Logo" class="w-10 h-10 object-contain">
-                    <span class="text-xl font-bold logo-gradient-text">LocalLift</span>
-                </div>
+                <div class="flex items-center gap-3 mb-4"><img src="./img/locallift.png" alt="LocalLift Logo" class="w-10 h-10 object-contain"><span class="text-xl font-bold logo-gradient-text">LocalLift</span></div>
                 <p class="text-gray-300 text-xs">&copy; 2026 LocalLift Laundry. All rights reserved.</p>
             </div>
-
-            <!-- Column 2: Services -->
             <div>
                 <h4 class="font-bold text-sm uppercase tracking-wider mb-4 text-blue-200">Services</h4>
                 <ul class="space-y-2 text-sm text-gray-300">
@@ -226,8 +183,6 @@
                     <li><a href="#" class="hover:text-white transition">Carpet Cleaning</a></li>
                 </ul>
             </div>
-
-            <!-- Column 3: Information -->
             <div>
                 <h4 class="font-bold text-sm uppercase tracking-wider mb-4 text-blue-200">Information</h4>
                 <ul class="space-y-2 text-sm text-gray-300">
@@ -238,20 +193,76 @@
                     <li><a href="contact.html" class="hover:text-white transition">Contact</a></li>
                 </ul>
             </div>
-
-            <!-- Column 4: Operational Hours -->
             <div>
                 <h4 class="font-bold text-sm uppercase tracking-wider mb-4 text-blue-200">Operational Hours</h4>
                 <p class="text-sm text-gray-300">08:00 - 20:00</p>
             </div>
-
         </div>
-        
-        <!-- Copyright Bottom -->
-        <div class="border-t border-blue-800 pt-6 text-center text-xs text-gray-500 md:hidden">
-            &copy; 2026 LocalLift Laundry. All rights reserved.
-        </div>
+        <div class="border-t border-blue-800 pt-6 text-center text-xs text-gray-500 md:hidden">&copy; 2026 LocalLift Laundry. All rights reserved.</div>
     </footer>
+
+    <!-- JAVASCRIPT UNTUK MEMOTONG HARGA -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Ambil data promo yang disimpan oleh halaman promo.html
+            const promoDataStr = localStorage.getItem('appliedPromo');
+            
+            if (promoDataStr) {
+                const promo = JSON.parse(promoDataStr);
+                const targetId = promo.targetService;
+                const discountPercent = promo.discountPercent;
+
+                // Jika diskonnya 0%, jangan lakukan apa-apa
+                if (discountPercent > 0 && targetId) {
+                    
+                    // Ambil elemen harga di halaman service berdasarkan ID
+                    const origPriceEl = document.getElementById('orig-price-' + targetId);
+                    const newPriceEl = document.getElementById('new-price-' + targetId);
+                    const btnEl = document.getElementById('btn-' + targetId);
+
+                    if (origPriceEl && newPriceEl) {
+                        // 1. Ambil angka harga asli dari teks
+                        const priceText = newPriceEl.innerText;
+                        const match = priceText.match(/Rp\s*([\d.]+)/);
+                        if (match) {
+                            const originalPrice = parseFloat(match[1].replace(/\./g, ''));
+                            
+                            // 2. Hitung harga diskon
+                            const discountAmount = originalPrice * (discountPercent / 100);
+                            const newPrice = originalPrice - discountAmount;
+                            
+                            // Format angka ke Rupiah
+                            const formatRupiah = (num) => {
+                                return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+                            };
+
+                            // 3. Update tampilan
+                            // Harga asli sekarang akan TERLIHAT (dicoret)
+                            origPriceEl.style.display = 'block'; 
+
+                            // Harga baru diubah menjadi warna merah dan angka yang sudah dipotong
+                            newPriceEl.innerHTML = `Rp ${formatRupiah(newPrice)}<span class="text-base font-normal text-gray-500">${priceText.substring(priceText.indexOf('/'))}</span>`;
+                            newPriceEl.classList.add('text-red-600');
+
+                            // 4. Ubah tombol Order Now menjadi "Order Now (Discounted)"
+                            if (btnEl) {
+                                btnEl.innerText = "Order Now (Discounted)";
+                                btnEl.classList.remove('btn-order');
+                                btnEl.classList.add('bg-green-600', 'hover:bg-green-700');
+                            }
+                        }
+                    }
+                }
+                
+                /* 
+                 * PERBAIKAN: 
+                 * Saya menghapus baris localStorage.removeItem('appliedPromo');
+                 * agar data voucher tetap tersimpan dan Anda bisa melihat harga diskon.
+                 * Voucher hanya akan hilang jika pengguna sengaja menghapus cache browser.
+                 */
+            }
+        });
+    </script>
 
 </body>
 </html>

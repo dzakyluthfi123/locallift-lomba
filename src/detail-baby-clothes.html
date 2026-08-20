@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="./output.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    /* Custom font style */
+    body {
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    
+    /* Gradient Text untuk Logo LocalLift */
+    .logo-gradient-text {
+        background: linear-gradient(90deg, #0b265e 0%, #0b8ce0 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    
+    /* Custom color untuk tombol */
+    .btn-primary {
+        background-color: #16255e;
+    }
+    .btn-primary:hover {
+        background-color: #0d1942;
+    }
+
+    /* Custom Green Buttons */
+    .btn-green-custom {
+        background-color: #4CAF50;
+    }
+    .btn-green-custom:hover {
+        background-color: #43a047;
+    }
+
+    /* Breadcrumb style */
+    .breadcrumb-text {
+        color: #6b7280;
+        font-size: 0.875rem;
+    }
+  </style>
+  
+  <title>Baby Clothes - LocalLift Laundry</title>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-sm py-4 px-6 md:px-12 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            
+            <!-- Logo -->
+            <div class="flex items-center gap-2">
+                <img src="./img/locallift.png" alt="LocalLift Logo" class="w-10 h-10 object-contain">
+                <span class="text-xl font-bold logo-gradient-text">LocalLift</span>
+            </div>
+
+            <!-- Menu Links (Hidden on mobile) -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
+                <a href="index.html" class="hover:text-blue-900 transition">Home</a>
+                <a href="about-us.html" class="hover:text-blue-900 transition">About Us</a>
+                <a href="service.html" class="hover:text-blue-900 transition">Service</a>
+                <a href="promo.html" class="hover:text-blue-900 transition">Promo</a>
+                <a href="contact.html" class="hover:text-blue-900 transition">Contact</a>
+            </div>
+
+            <!-- Call to Action -->
+            <div>
+                <a href="login.html" class="btn-primary text-white text-sm font-medium px-6 py-2.5 rounded-lg hover:bg-blue-900 transition shadow-md">
+                    Login/Register
+                </a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-gray-600 text-xl">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+    <br>
+    <br>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-6 md:px-12 py-10">
+        
+       
+
+        <!-- Product Detail Layout -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+            
+            <!-- Left Side: Image -->
+            <div class="relative">
+                <div class="relative rounded-xl overflow-hidden shadow-sm border border-gray-100">
+                    <!-- Ganti src dengan gambar pakaian bayi Anda -->
+                    <img src="https://images.unsplash.com/photo-1514090458221-65bb69cf63e6?q=80&w=800&auto=format&fit=crop" 
+                         alt="Baby Clothes Service" 
+                         class="w-full h-auto object-cover">
+                    
+                    <!-- Icon search di atas gambar -->
+                    <div class="absolute top-4 left-4 bg-white p-2 rounded-full shadow-md text-gray-500 hover:text-gray-700 cursor-pointer">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Details & Order -->
+            <div>
+                <!-- Breadcrumb second line -->
+                <div class="text-sm breadcrumb-text mb-4">
+                    Home <span class="text-gray-400">/</span> Perawatan Bayi <span class="text-gray-400">/</span> Baby Clothes
+                </div>
+
+                <!-- Title -->
+                <h1 class="text-3xl md:text-4xl font-bold text-[#0b1e4e] mb-2 flex items-center gap-4">
+                    Baby Clothes
+                    <span class="flex-1 h-[2px] bg-gray-300"></span>
+                </h1>
+                
+                <p class="text-gray-500 mb-8">Perawatan Pakaian Bayi Ekstra Lembut</p>
+
+                <!-- Price Section -->
+                <div class="mb-8">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Harga Mulai Dari</h3>
+                    <p class="text-3xl font-bold text-gray-900">Rp12,000.00/Kg</p>
+                </div>
+
+                <!-- Payment Info -->
+                <div class="text-sm text-gray-600 space-y-1 mb-8">
+                    <p>Sistem Pembayaran: PEMBAYARAN DI LAKUKAN DI AWAL!</p>
+                    <p>Metode Pembayaran: VIA Transfer BCA / QRIS / CASH</p>
+                </div>
+
+                <!-- Order Section -->
+                <div class="mb-6">
+                    <h3 class="text-2xl font-bold text-[#0b1e4e] mb-4">Order Via Whatsapp</h3>
+                    <div class="flex flex-wrap gap-4">
+                        <!-- TOMBOL ORDER VIA WHATSAPP -->
+                        <button class="btn-green-custom text-white font-semibold px-6 py-3 rounded-xl shadow-md transition hover:shadow-lg flex-1 w-full justify-center flex items-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-xl"></i> Order Via Whatsapp
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Below Grid: Detail Info & List -->
+        <div class="mt-12 max-w-3xl">
+            <!-- Process Info -->
+            <div class="mb-8">
+                <h4 class="font-bold text-gray-800 text-lg mb-2">Proses Kerja: 2 Hari</h4>
+                <ul class="list-disc list-inside text-gray-600 space-y-1 ml-1">
+                    <li>Deterjen Hipoalergenik Khusus Bayi</li>
+                    <li>Bebas Residu Bahan Kimia</li>
+                    <li>Tersedia Layanan Antar Jemput</li>
+                </ul>
+            </div>
+
+            <!-- Description Paragraph -->
+            <p class="text-gray-600 leading-relaxed mb-8">
+                LocalLift memahami betapa sensitifnya kulit si kecil. Itulah mengapa layanan Baby Clothes kami menggunakan deterjen hipoalergenik khusus yang diformulasikan untuk membersihkan secara lembut tanpa meninggalkan residu bahan kimia berbahaya. Pakaian bayi Anda akan kembali bersih, lembut, dan aman untuk digunakan sehari-hari.
+            </p>
+
+            <!-- List Laundry Service -->
+            <div>
+                <h4 class="font-bold text-gray-800 text-lg mb-3">Layanan Pakaian Bayi:</h4>
+                <ul class="list-disc list-inside text-gray-600 space-y-1 ml-1">
+                    <li>Pakaian Bayi Polos & Berbahan Katun</li>
+                    <li>Pakaian Bayi Berbahan Halus & Rajut</li>
+                    <li>Selimut & Bedong Bayi</li>
+                    <li>Pakaian Bayi dengan Kancing & Resleting</li>
+                    <li>Sanitasi & Sterilisasi Pakaian</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+    <br>
+    <br>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/6281234567890" target="_blank" 
+       class="fixed bottom-6 right-6 bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-lg hover:scale-110 transition-transform z-50">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer class="bg-[#0b1e4e] text-white pt-12 pb-6 px-6 md:px-12 mt-12">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+            
+            <!-- Column 1: Brand -->
+            <div class="col-span-1 md:col-span-1">
+                <div class="flex items-center gap-3 mb-4">
+                    <img src="./img/locallift.png" alt="LocalLift Logo" class="w-10 h-10 object-contain">
+                    <span class="text-xl font-bold logo-gradient-text">LocalLift</span>
+                </div>
+                <p class="text-gray-300 text-xs">&copy; 2026 LocalLift Laundry. All rights reserved.</p>
+            </div>
+
+            <!-- Column 2: Services -->
+            <div>
+                <h4 class="font-bold text-sm uppercase tracking-wider mb-4 text-blue-200">Services</h4>
+                <ul class="space-y-2 text-sm text-gray-300">
+                    <li><a href="#" class="hover:text-white transition">Kilogram Laundry</a></li>
+                    <li><a href="#" class="hover:text-white transition">Piece Laundry</a></li>
+                    <li><a href="#" class="hover:text-white transition">Shoe Cleaning</a></li>
+                    <li><a href="#" class="hover:text-white transition">Carpet Cleaning</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Information -->
+            <div>
+                <h4 class="font-bold text-sm uppercase tracking-wider mb-4 text-blue-200">Information</h4>
+                <ul class="space-y-2 text-sm text-gray-300">
+                    <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+                    <li><a href="about-us.html" class="hover:text-white transition">About Us</a></li>
+                    <li><a href="service.html" class="hover:text-white transition">Services</a></li>
+                    <li><a href="promo.html" class="hover:text-white transition">Promo</a></li>
+                    <li><a href="contact.html" class="hover:text-white transition">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 4: Operational Hours -->
+            <div>
+                <h4 class="font-bold text-sm uppercase tracking-wider mb-4 text-blue-200">Operational Hours</h4>
+                <p class="text-sm text-gray-300">08:00 - 20:00</p>
+            </div>
+
+        </div>
+        
+        <!-- Copyright Bottom -->
+        <div class="border-t border-blue-800 pt-6 text-center text-xs text-gray-500 md:hidden">
+            &copy; 2026 LocalLift Laundry. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+</html>

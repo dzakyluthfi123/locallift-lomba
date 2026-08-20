@@ -3,37 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Link ke file CSS Tailwind lokal Anda -->
   <link href="./output.css" rel="stylesheet">
-  <!-- Font Awesome untuk Icon -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
+  <!-- Library untuk Animasi Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
+
   <style>
-    /* Custom font style */
-    body {
-        font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    }
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .logo-gradient-text { background: linear-gradient(90deg, #0b265e 0%, #0b8ce0 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .btn-primary { background-color: #16255e; }
+    .btn-primary:hover { background-color: #0d1942; }
+    .discount-badge { background-color: #dc2626; }
     
-    /* Gradient Text untuk Logo LocalLift */
-    .logo-gradient-text {
-        background: linear-gradient(90deg, #0b265e 0%, #0b8ce0 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
+    /* Styling Modal Background */
+    #voucherModal, #successModal {
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(6px);
     }
 
-    /* Custom color untuk tombol */
-    .btn-primary {
-        background-color: #16255e;
+    .popup-scale {
+        animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
     }
-    .btn-primary:hover {
-        background-color: #0d1942;
+    @keyframes popIn {
+        0% { transform: scale(0.85); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
     }
 
-    /* Styling untuk badge diskon */
-    .discount-badge {
-        background-color: #dc2626; /* Red color */
-    }
+    .timer-box { background-color: #0b1e4e; }
+    .btn-orange { background-color: #f97316; box-shadow: 0 4px 14px 0 rgba(249, 115, 22, 0.3); }
+    .btn-orange:hover { background-color: #ea580c; box-shadow: 0 6px 20px 0 rgba(249, 115, 22, 0.4); transform: translateY(-1px); }
+
+    /* Tombol Hijau untuk sukses */
+    .btn-green-success { background-color: #22c55e; box-shadow: 0 4px 14px 0 rgba(34, 197, 94, 0.3); }
+    .btn-green-success:hover { background-color: #16a34a; transform: translateY(-1px); }
   </style>
   
   <title>Promo & Discounts - LocalLift Laundry</title>
@@ -43,14 +46,10 @@
     <!-- Navbar -->
     <nav class="bg-white shadow-sm py-4 px-6 md:px-12 sticky top-0 z-50">
         <div class="max-w-7xl mx-auto flex justify-between items-center">
-            
-            <!-- Logo -->
             <div class="flex items-center gap-2">
                 <img src="./img/locallift.png" alt="LocalLift Logo" class="w-10 h-10 object-contain">
                 <span class="text-xl font-bold logo-gradient-text">LocalLift</span>
             </div>
-
-            <!-- Menu Links (Hidden on mobile) -->
             <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
                 <a href="index.html" class="hover:text-blue-900 transition">Home</a>
                 <a href="about-us.html" class="hover:text-blue-900 transition">About Us</a>
@@ -58,55 +57,26 @@
                 <a href="promo.html" class="text-blue-900 border-b-2 border-blue-900 pb-1 transition">Promo</a>
                 <a href="contact.html" class="hover:text-blue-900 transition">Contact</a>
             </div>
-
-            <!-- Call to Action -->
-            <div>
-                <a href="login.html" class="btn-primary text-white text-sm font-medium px-6 py-2.5 rounded-lg hover:bg-blue-900 transition shadow-md">
-                    Login/Register
-                </a>
-            </div>
-            
-            <!-- Mobile Menu Button -->
-            <button class="md:hidden text-gray-600 text-xl">
-                <i class="fa-solid fa-bars"></i>
-            </button>
+            <div><a href="login.html" class="btn-primary text-white text-sm font-medium px-6 py-2.5 rounded-lg hover:bg-blue-900 transition shadow-md">Login/Register</a></div>
+            <button class="md:hidden text-gray-600 text-xl"><i class="fa-solid fa-bars"></i></button>
         </div>
     </nav>
 
     <!-- Promo Hero Section -->
     <section class="bg-gradient-to-br from-[#0b1e4e] to-[#1a3b7a] text-white py-20 md:py-28 px-6 md:px-12">
         <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-            <!-- Text Content -->
             <div>
-                <span class="bg-yellow-500 text-[#0b1e4e] text-xs font-bold px-3 py-1 rounded-full inline-block mb-4 uppercase tracking-wide">
-                    <i class="fa-solid fa-tags mr-2"></i> Special Promo This Month
-                </span>
-                <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-6">
-                    Get Discounts Up To <br><span class="text-yellow-400">50%</span> on Your Laundry!
-                </h1>
-                <p class="text-blue-100 text-lg mb-8 leading-relaxed max-w-lg">
-                    Don't miss this golden opportunity! Enjoy professional laundry services at the best prices. The promo applies to all our services.
-                </p>
+                <span class="bg-yellow-500 text-[#0b1e4e] text-xs font-bold px-3 py-1 rounded-full inline-block mb-4 uppercase tracking-wide"><i class="fa-solid fa-tags mr-2"></i> Special Promo This Month</span>
+                <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-6">Get Discounts Up To <br><span class="text-yellow-400">50%</span> on Your Laundry!</h1>
+                <p class="text-blue-100 text-lg mb-8 leading-relaxed max-w-lg">Don't miss this golden opportunity! Enjoy professional laundry services at the best prices. The promo applies to all our services.</p>
                 <div class="flex flex-wrap gap-4">
-                    <a href="#promo-list" class="bg-yellow-500 text-[#0b1e4e] font-bold px-8 py-3 rounded-lg hover:bg-yellow-400 transition shadow-lg">
-                        View All Promos
-                    </a>
-                    <a href="contact.html" class="bg-transparent text-white border-2 border-white px-8 py-3 rounded-lg hover:bg-white hover:text-[#0b1e4e] transition">
-                        Contact Us
-                    </a>
+                    <a href="#promo-list" class="bg-yellow-500 text-[#0b1e4e] font-bold px-8 py-3 rounded-lg hover:bg-yellow-400 transition shadow-lg">View All Promos</a>
+                    <a href="contact.html" class="bg-transparent text-white border-2 border-white px-8 py-3 rounded-lg hover:bg-white hover:text-[#0b1e4e] transition">Contact Us</a>
                 </div>
             </div>
-
-            <!-- Image Content -->
             <div class="relative hidden md:block">
-                <img src="./img/image.png" 
-                     alt="Promo Laundry" 
-                     class="w-full h-auto rounded-2xl shadow-2xl object-cover opacity-90">
-                <!-- Floating badge promo -->
-                <div class="absolute -top-6 -right-6 bg-yellow-400 text-[#0b1e4e] rounded-full w-24 h-24 flex flex-col items-center justify-center font-bold shadow-xl border-4 border-white">
-                    <span class="text-xl">50%</span>
-                    <span class="text-xs">OFF</span>
-                </div>
+                <img src="./img/image.png" alt="Promo Laundry" class="w-full h-auto rounded-2xl shadow-2xl object-cover opacity-90">
+                <div class="absolute -top-6 -right-6 bg-yellow-400 text-[#0b1e4e] rounded-full w-24 h-24 flex flex-col items-center justify-center font-bold shadow-xl border-4 border-white"><span class="text-xl">50%</span><span class="text-xs">OFF</span></div>
             </div>
         </div>
     </section>
@@ -118,11 +88,7 @@
                 <h2 class="text-3xl font-bold text-[#0b1e4e] mb-4">Promos & Special Offers</h2>
                 <p class="text-gray-600 max-w-2xl mx-auto">We have prepared various discounts and special packages for you. Come on, save your laundry costs now!</p>
             </div>
-
-            <!-- CONTAINER FOR DYNAMIC PROMO CARDS -->
-            <div id="promoContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Promo cards will be generated by JavaScript here -->
-            </div>
+            <div id="promoContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
         </div>
     </section>
 
@@ -130,13 +96,8 @@
     <section class="bg-[#0b1e4e] py-14 px-6 md:px-12">
         <div class="max-w-4xl mx-auto bg-blue-50 rounded-2xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-6 shadow-lg">
             <div class="flex items-center gap-4">
-                <div class="w-16 h-16 bg-[#0b1e4e] rounded-full flex items-center justify-center text-white text-3xl">
-                    <i class="fa-regular fa-gem"></i>
-                </div>
-                <div>
-                    <h3 class="text-2xl font-bold text-[#0b1e4e]">Already a Member?</h3>
-                    <p class="text-gray-600">Earn reward points every time you use our services.</p>
-                </div>
+                <div class="w-16 h-16 bg-[#0b1e4e] rounded-full flex items-center justify-center text-white text-3xl"><i class="fa-regular fa-gem"></i></div>
+                <div><h3 class="text-2xl font-bold text-[#0b1e4e]">Already a Member?</h3><p class="text-gray-600">Earn reward points every time you use our services.</p></div>
             </div>
             <div class="flex flex-wrap gap-3 shrink-0">
                 <a href="#" class="bg-white text-[#0b1e4e] border border-[#0b1e4e] font-medium px-6 py-2.5 rounded-lg hover:bg-gray-50 transition shadow-sm">Check Points</a>
@@ -145,22 +106,79 @@
         </div>
     </section>
 
+    <!-- ============================ -->
+    <!-- POPUP 1: VOUCHER BERHASIL DIKLAIM -->
+    <!-- ============================ -->
+    <div id="voucherModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4">
+        <div class="bg-white max-w-md w-full rounded-3xl shadow-2xl overflow-hidden popup-scale relative p-8">
+            <button onclick="closeVoucherModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 transition text-xl w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100"><i class="fa-solid fa-xmark"></i></button>
+            <div class="text-center mb-8">
+                <div class="text-4xl mb-3 text-yellow-500">🎉</div>
+                <h2 class="text-2xl font-extrabold text-[#0b1e4e] tracking-wide uppercase">Voucher Berhasil Diklaim!</h2>
+                <div class="w-16 h-1 bg-[#0b1e4e] mx-auto mt-3 rounded-full"></div>
+            </div>
+            <div class="bg-[#f8fafc] border border-gray-200 rounded-xl p-5 mb-5">
+                <div class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Kode Voucher</div>
+                <div class="flex items-center gap-3">
+                    <div class="flex-1 border border-gray-300 rounded-lg px-4 py-3 text-[#0b1e4e] font-bold tracking-[0.15em] text-lg bg-white shadow-sm" id="voucherCodeDisplay">HEMATBARU50</div>
+                    <button onclick="copyVoucher()" class="btn-orange text-white text-sm font-medium px-5 py-3 rounded-lg transition flex items-center gap-2 shadow-sm whitespace-nowrap"><i class="fa-regular fa-copy"></i> SALIN</button>
+                </div>
+            </div>
+            <div class="space-y-2 mb-6 bg-gray-50 rounded-xl p-4 border border-gray-100">
+                <div class="flex justify-between text-sm text-gray-700">
+                    <span class="font-semibold text-gray-500">Berlaku Sampai</span>
+                    <span class="font-medium">27 August 2026</span>
+                </div>
+                <div class="flex justify-between text-sm text-gray-700">
+                    <span class="font-semibold text-gray-500">Syarat</span>
+                    <span class="font-medium" id="voucherTermsDisplay">Min. 3kg Cuci Kiloan</span>
+                </div>
+            </div>
+            <div class="text-center mb-6">
+                <div class="timer-box text-white text-2xl font-bold py-3 px-6 rounded-xl inline-block shadow-md tracking-wider" id="timerDisplay">02:59:00</div>
+                <p class="text-xs text-gray-400 mt-2">Berlaku untuk 3 jam ke depan</p>
+            </div>
+            <!-- TOMBOL AKSI UNTUK MENGUBAH POPUP -->
+            <button onclick="applyDiscountAndOpenSuccess()" class="btn-orange text-white font-bold py-4 rounded-xl shadow-lg hover:shadow-xl transition w-full text-sm cursor-pointer">GUNAKAN VOUCHER SEKARANG</button>
+            <p class="text-[11px] text-gray-400 text-center mt-4">Kode promo akan otomatis tersimpan di akun Anda.</p>
+        </div>
+    </div>
+
+    <!-- ============================ -->
+    <!-- POPUP 2: SUKSES + CONFETTI -->
+    <!-- ============================ -->
+    <div id="successModal" class="fixed inset-0 z-[110] hidden flex items-center justify-center p-4">
+        <div class="bg-white max-w-sm w-full rounded-3xl shadow-2xl overflow-hidden popup-scale relative p-8 text-center">
+            
+            <button onclick="closeSuccessModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 transition text-xl w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100"><i class="fa-solid fa-xmark"></i></button>
+
+            <!-- Ikon Centang Hijau Besar -->
+            <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4 text-green-500 text-4xl">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+
+            <h2 class="text-2xl font-extrabold text-[#0b1e4e] tracking-wide mb-2">Yeay! 🎉</h2>
+            <h3 class="text-xl font-bold text-green-600 mb-4">Voucher Berhasil Digunakan!</h3>
+            
+            <p class="text-sm text-gray-500 mb-6">
+                Selamat! Voucher diskon Anda telah aktif.<br>
+                Silakan lihat harga diskon yang sudah terpotong di halaman Service.
+            </p>
+
+            <button onclick="goToService()" class="btn-green-success text-white font-bold py-3 px-8 rounded-xl shadow-lg transition w-full">
+                Lihat Harga di Service
+            </button>
+        </div>
+    </div>
+
     <!-- Footer -->
     <footer class="bg-[#0b1e4e] text-white pt-12 pb-6 px-6 md:px-12">
         <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 mb-12">
-            
-            <!-- Column 1: Brand -->
             <div class="col-span-1 md:col-span-1">
-                <div class="flex items-center gap-3 mb-4">
-                    <img src="./img/locallift.png" alt="LocalLift Logo" class="w-10 h-10 object-contain">
-                    <span class="text-xl font-bold logo-gradient-text">LocalLift</span>
-                </div>
+                <div class="flex items-center gap-3 mb-4"><img src="./img/locallift.png" alt="LocalLift Logo" class="w-10 h-10 object-contain"><span class="text-xl font-bold logo-gradient-text">LocalLift</span></div>
                 <p class="text-gray-300 text-xs">&copy; 2026 LocalLift Laundry. All rights reserved.</p>
             </div>
-
-            <!-- Column 2: Services -->
-            <div>
-                <h4 class="font-bold text-sm uppercase tracking-wider mb-4 text-blue-200">Services</h4>
+            <div><h4 class="font-bold text-sm uppercase tracking-wider mb-4 text-blue-200">Services</h4>
                 <ul class="space-y-2 text-sm text-gray-300">
                     <li><a href="#" class="hover:text-white transition">Kilogram Laundry</a></li>
                     <li><a href="#" class="hover:text-white transition">Piece Laundry</a></li>
@@ -168,10 +186,7 @@
                     <li><a href="#" class="hover:text-white transition">Carpet Cleaning</a></li>
                 </ul>
             </div>
-
-            <!-- Column 3: Information -->
-            <div>
-                <h4 class="font-bold text-sm uppercase tracking-wider mb-4 text-blue-200">Information</h4>
+            <div><h4 class="font-bold text-sm uppercase tracking-wider mb-4 text-blue-200">Information</h4>
                 <ul class="space-y-2 text-sm text-gray-300">
                     <li><a href="index.html" class="hover:text-white transition">Home</a></li>
                     <li><a href="about-us.html" class="hover:text-white transition">About Us</a></li>
@@ -180,37 +195,23 @@
                     <li><a href="contact.html" class="hover:text-white transition">Contact</a></li>
                 </ul>
             </div>
-
-            <!-- Column 4: Operational Hours -->
-            <div>
-                <h4 class="font-bold text-sm uppercase tracking-wider mb-4 text-blue-200">Operational Hours</h4>
-                <p class="text-sm text-gray-300">08:00 - 20:00</p>
-            </div>
-
+            <div><h4 class="font-bold text-sm uppercase tracking-wider mb-4 text-blue-200">Operational Hours</h4><p class="text-sm text-gray-300">08:00 - 20:00</p></div>
         </div>
-        
-        <!-- Copyright Bottom -->
-        <div class="border-t border-blue-800 pt-6 text-center text-xs text-gray-500 md:hidden">
-            &copy; 2026 LocalLift Laundry. All rights reserved.
-        </div>
+        <div class="border-t border-blue-800 pt-6 text-center text-xs text-gray-500 md:hidden">&copy; 2026 LocalLift Laundry. All rights reserved.</div>
     </footer>
 
-    <!-- JAVASCRIPT TO DISPLAY DATA FROM LOCALSTORAGE -->
     <script>
         function getPromos() {
             const data = localStorage.getItem('localliftPromos');
             if (data) return JSON.parse(data);
-            
-            // If no data exists, set default data (so the page isn't empty)
             const defaultPromos = [
-                { id: 1, name: "Kilogram Laundry Discount", desc: "Special promo for kilogram laundry services. Wash more, save more!", badge: "-30%", badgeColor: "red" },
-                { id: 2, name: "Buy 1 Get 1 Exclusive", desc: "Order the Exclusive Package, get 1 extra piece of clothing washed for FREE!", badge: "Buy 1 Get 1", badgeColor: "green" },
-                { id: 3, name: "New Member Voucher", desc: "Sign up as a LocalLift member now, get a Rp 50,000 discount voucher for your first service!", badge: "Voucher 50K", badgeColor: "orange" },
-                { id: 4, name: "Baby Clothes Free Delivery", desc: "Specifically for Baby Clothes services with a minimum of 2 kg, we provide free pick-up and delivery!", badge: "Free Delivery", badgeColor: "blue" },
-                { id: 5, name: "Special Shoe Cleaning", desc: "Special discount for shoe cleaning (sneakers, canvas, suede). Restore their shine!", badge: "-20%", badgeColor: "red" },
-                { id: 6, name: "Flash Sale Weekend", desc: "Extra 15% discount for all services if you place an order every weekend (Saturday-Sunday).", badge: "Flash Sale!", badgeColor: "red" }
+                { id: 1, name: "Kilogram Laundry Discount", desc: "Special promo for kilogram laundry services. Wash more, save more!", badge: "-30%", badgeColor: "red", code: "KILOAN30", terms: "Min. 3kg Cuci Kiloan", targetService: 1, discountPercent: 30 },
+                { id: 2, name: "Buy 1 Get 1 Exclusive", desc: "Order the Exclusive Package, get 1 extra piece of clothing washed for FREE!", badge: "Buy 1 Get 1", badgeColor: "green", code: "BOGO1", terms: "Berlaku untuk Exclusive Package", targetService: 2, discountPercent: 0 },
+                { id: 3, name: "New Member Voucher", desc: "Sign up as a LocalLift member now, get a Rp 50,000 discount voucher for your first service!", badge: "Voucher 50K", badgeColor: "orange", code: "NEW50", terms: "Untuk member baru", targetService: 3, discountPercent: 0 },
+                { id: 4, name: "Baby Clothes Free Delivery", desc: "Specifically for Baby Clothes services with a minimum of 2 kg, we provide free pick-up and delivery!", badge: "Free Delivery", badgeColor: "blue", code: "BABYFREE", terms: "Min. 2kg Baby Clothes", targetService: 4, discountPercent: 0 },
+                { id: 5, name: "Special Shoe Cleaning", desc: "Special discount for shoe cleaning (sneakers, canvas, suede). Restore their shine!", badge: "-20%", badgeColor: "red", code: "SHOE20", terms: "Berlaku untuk Shoe Cleaning", targetService: 3, discountPercent: 20 },
+                { id: 6, name: "Flash Sale Weekend", desc: "Extra 15% discount for all services if you place an order every weekend (Saturday-Sunday).", badge: "Flash Sale!", badgeColor: "red", code: "WEEKEND15", terms: "Berlaku Weekend (Sabtu-Minggu)", targetService: 1, discountPercent: 15 }
             ];
-            
             localStorage.setItem('localliftPromos', JSON.stringify(defaultPromos));
             return defaultPromos;
         }
@@ -219,56 +220,23 @@
             const promos = getPromos();
             const container = document.getElementById('promoContainer');
             container.innerHTML = '';
-
-            // Mapping badge colors to Tailwind classes
-            const colorMap = {
-                'red': 'discount-badge text-white',
-                'green': 'bg-green-500 text-white',
-                'blue': 'bg-blue-500 text-white',
-                'orange': 'bg-orange-500 text-white'
-            };
-            
-            // Mapping icons based on promo names (optional, to match image)
-            const iconMap = {
-                'Kilogram Laundry Discount': 'fa-shirt',
-                'Buy 1 Get 1 Exclusive': 'fa-gem',
-                'New Member Voucher': 'fa-crown',
-                'Baby Clothes Free Delivery': 'fa-baby',
-                'Special Shoe Cleaning': 'fa-shoe-prints',
-                'Flash Sale Weekend': 'fa-bolt'
-            };
-
-            // Loop through data and create HTML cards
+            const colorMap = { 'red': 'discount-badge text-white', 'green': 'bg-green-500 text-white', 'blue': 'bg-blue-500 text-white', 'orange': 'bg-orange-500 text-white' };
+            const iconMap = { 'Kilogram Laundry Discount': 'fa-shirt', 'Buy 1 Get 1 Exclusive': 'fa-gem', 'New Member Voucher': 'fa-crown', 'Baby Clothes Free Delivery': 'fa-baby', 'Special Shoe Cleaning': 'fa-shoe-prints', 'Flash Sale Weekend': 'fa-bolt' };
             promos.forEach(promo => {
-                // Determine icon background color
                 let iconBg = 'bg-red-50 text-red-500';
                 if(promo.badgeColor === 'green') iconBg = 'bg-green-50 text-green-500';
                 if(promo.badgeColor === 'blue') iconBg = 'bg-blue-50 text-blue-500';
                 if(promo.badgeColor === 'orange') iconBg = 'bg-orange-50 text-orange-500';
-
-                // Get icon
                 let iconClass = iconMap[promo.name] || 'fa-tag';
-
                 const cardHTML = `
                     <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 relative group hover:shadow-md transition duration-300">
-                        <div class="absolute top-4 right-4 ${colorMap[promo.badgeColor] || 'bg-gray-500 text-white'} text-xs font-bold px-3 py-1 rounded-full">
-                            ${promo.badge}
-                        </div>
-                        
-                        <div class="w-12 h-12 ${iconBg} rounded-full flex items-center justify-center text-xl mb-4">
-                            <i class="fa-solid ${iconClass}"></i>
-                        </div>
+                        <div class="absolute top-4 right-4 ${colorMap[promo.badgeColor] || 'bg-gray-500 text-white'} text-xs font-bold px-3 py-1 rounded-full">${promo.badge}</div>
+                        <div class="w-12 h-12 ${iconBg} rounded-full flex items-center justify-center text-xl mb-4"><i class="fa-solid ${iconClass}"></i></div>
                         <h3 class="text-xl font-bold text-[#0b1e4e] mb-2">${promo.name}</h3>
-                        <p class="text-sm text-gray-500 leading-relaxed mb-4 h-12">
-                            ${promo.desc}
-                        </p>
-                        
+                        <p class="text-sm text-gray-500 leading-relaxed mb-4 h-12">${promo.desc}</p>
                         <div class="flex items-end justify-between mt-2 pt-4 border-t border-gray-100">
-                            <div>
-                                <p class="text-xs text-gray-400">Great Offer</p>
-                                <p class="text-lg font-bold text-[#0b1e4e]">Claim Now!</p>
-                            </div>
-                            <a href="#" class="btn-primary text-white text-sm font-medium px-4 py-2 rounded-lg transition shadow-sm">Claim</a>
+                            <div><p class="text-xs text-gray-400">Great Offer</p><p class="text-lg font-bold text-[#0b1e4e]">Claim Now!</p></div>
+                            <button onclick="openVoucherModal('${promo.name}', '${promo.code}', '${promo.terms}', ${promo.targetService}, ${promo.discountPercent})" class="btn-primary text-white text-sm font-medium px-4 py-2 rounded-lg transition shadow-sm">Claim</button>
                         </div>
                     </div>
                 `;
@@ -276,9 +244,120 @@
             });
         }
 
-        // Run when page finishes loading
+        let timerInterval = null;
+
+        // Simpan data promo saat tombol Claim di kartu ditekan
+        function openVoucherModal(name, code, terms, targetService, discountPercent) {
+            // Simpan data promo yang akan digunakan di halaman Service
+            localStorage.setItem('appliedPromo', JSON.stringify({
+                name: name,
+                code: code,
+                terms: terms,
+                targetService: targetService,
+                discountPercent: discountPercent
+            }));
+
+            document.getElementById('voucherModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            startTimer();
+        }
+
+        function closeVoucherModal() {
+            document.getElementById('voucherModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+            if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+        }
+
+        // Saat tombol GUNAKAN VOUCHER SEKARANG ditekan
+        function applyDiscountAndOpenSuccess() {
+            closeVoucherModal();
+            // Reset timer agar tidak muncul lagi jika dibuka
+            localStorage.removeItem('voucherTimerEnd');
+
+            // Buka Popup Sukses
+            document.getElementById('successModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+
+            // Jalankan Confetti
+            fireConfetti();
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('successModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function goToService() {
+            window.location.href = 'service.html';
+        }
+
+        function copyVoucher() {
+            const code = "HEMATBARU50";
+            navigator.clipboard.writeText(code).then(() => {
+                const btn = document.querySelector('#voucherModal .btn-orange');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> TERSALIN';
+                btn.classList.add('bg-green-600');
+                btn.classList.remove('btn-orange');
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.classList.remove('bg-green-600');
+                    btn.classList.add('btn-orange');
+                }, 2000);
+            });
+        }
+
+        function startTimer() {
+            if (timerInterval) return;
+            let endTime = localStorage.getItem('voucherTimerEnd');
+            if (!endTime) {
+                const now = new Date();
+                endTime = now.getTime() + (3 * 60 * 60 * 1000);
+                localStorage.setItem('voucherTimerEnd', endTime.toString());
+            }
+            function updateTimer() {
+                const now = new Date().getTime();
+                const distance = parseInt(endTime) - now;
+                if (distance < 0) {
+                    clearInterval(timerInterval); timerInterval = null;
+                    document.getElementById('timerDisplay').innerHTML = "00:00:00";
+                    localStorage.removeItem('voucherTimerEnd');
+                    return;
+                }
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                const pad = (num) => num.toString().padStart(2, '0');
+                document.getElementById('timerDisplay').innerHTML = `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+            }
+            updateTimer();
+            timerInterval = setInterval(updateTimer, 1000);
+        }
+
+        // Fungsi Animasi Confetti
+        function fireConfetti() {
+            var duration = 3 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 120 };
+
+            function randomInRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                var particleCount = 50 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { particleCount: particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+                confetti(Object.assign({}, defaults, { particleCount: particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+
         document.addEventListener('DOMContentLoaded', renderPromoPage);
     </script>
-
 </body>
 </html>

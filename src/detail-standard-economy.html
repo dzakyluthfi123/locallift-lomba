@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="./output.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .logo-gradient-text { background: linear-gradient(90deg, #0b265e 0%, #0b8ce0 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .btn-primary { background-color: #16255e; }
+    .btn-primary:hover { background-color: #0d1942; }
+    .btn-green-custom { background-color: #4CAF50; }
+    .btn-green-custom:hover { background-color: #43a047; }
+    .breadcrumb-text { color: #6b7280; font-size: 0.875rem; }
+  </style>
+  
+  <title>Standard Economy - LocalLift Laundry</title>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-sm py-4 px-6 md:px-12 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <img src="./img/locallift.png" alt="LocalLift Logo" class="w-10 h-10 object-contain">
+                <span class="text-xl font-bold logo-gradient-text">LocalLift</span>
+            </div>
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
+                <a href="index.html" class="hover:text-blue-900 transition">Home</a>
+                <a href="about-us.html" class="hover:text-blue-900 transition">About Us</a>
+                <a href="service.html" class="hover:text-blue-900 transition">Service</a>
+                <a href="promo.html" class="hover:text-blue-900 transition">Promo</a>
+                <a href="contact.html" class="hover:text-blue-900 transition">Contact</a>
+            </div>
+            <div><a href="login.html" class="btn-primary text-white text-sm font-medium px-6 py-2.5 rounded-lg hover:bg-blue-900 transition shadow-md">Login/Register</a></div>
+            <button class="md:hidden text-gray-600 text-xl"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <br><br>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-6 md:px-12 py-10">
+        
+        <!-- Product Detail Layout -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+            
+            <!-- Left Side: Image -->
+            <div class="relative">
+                <div class="relative rounded-xl overflow-hidden shadow-sm border border-gray-100">
+                    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=800&auto=format&fit=crop" 
+                         alt="Atasan Pria dan Wanita" class="w-full h-auto object-cover">
+                    <div class="absolute top-4 left-4 bg-white p-2 rounded-full shadow-md text-gray-500 hover:text-gray-700 cursor-pointer">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Details & Order -->
+            <div>
+                <div class="text-sm breadcrumb-text mb-4">
+                    Home <span class="text-gray-400">/</span> Baju dan Fashion <span class="text-gray-400">/</span> Atasan Pria dan Wanita
+                </div>
+
+                <h1 class="text-3xl md:text-4xl font-bold text-[#0b1e4e] mb-2 flex items-center gap-4">
+                    Atasan Pria dan Wanita
+                    <span class="flex-1 h-[2px] bg-gray-300"></span>
+                </h1>
+                
+                <p class="text-gray-500 mb-8">Laundry Baju dan Fashion</p>
+
+                <div class="mb-8">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Harga Mulai Dari</h3>
+                    <p class="text-3xl font-bold text-gray-900">Rp 8.000,-/Kg</p>
+                </div>
+
+                <div class="text-sm text-gray-600 space-y-1 mb-8">
+                    <p>Sistem Pembayaran: PEMBAYARAN DI LAKUKAN DI AWAL!</p>
+                    <p>Metode Pembayaran: VIA Transfer BCA / QRIS / CASH</p>
+                </div>
+
+                <div class="mb-6">
+                    <h3 class="text-2xl font-bold text-[#0b1e4e] mb-4">Order Via Whatsapp</h3>
+                    <div class="flex flex-wrap gap-4">
+                        <!-- TOMBOL ORDER VIA WHATSAPP (Dengan Nota Otomatis) -->
+                        <button onclick="orderViaWhatsapp()" class="btn-green-custom text-white font-semibold px-6 py-3 rounded-xl shadow-md transition hover:shadow-lg flex-1 w-full justify-center flex items-center gap-3 cursor-pointer">
+                            <i class="fa-brands fa-whatsapp text-xl"></i> Order Via Whatsapp
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Below Grid: Detail Info & List -->
+        <div class="mt-12 max-w-3xl">
+            <div class="mb-8">
+                <h4 class="font-bold text-gray-800 text-lg mb-2">Proses Kerja: 3 Hari</h4>
+                <ul class="list-disc list-inside text-gray-600 space-y-1 ml-1">
+                    <li>Tersedia Layanan Express</li>
+                    <li>Tersedia Layanan Antar Jemput</li>
+                </ul>
+            </div>
+
+            <p class="text-gray-600 leading-relaxed mb-8">
+                Laundry pakaian atasan dari kami dapat membantu membersihkan baju Anda sehingga menjadi bersih dan nyaman untuk digunakan. Kami melayani drycleaning dan pressing pakaian. Kami juga melayani pencucian atasan berpayet dan memiliki manik-manik. Miliki pakaian yang bersih dan wangi seperti baru bersama LocalLift Laundry!
+            </p>
+
+            <div>
+                <h4 class="font-bold text-gray-800 text-lg mb-3">List Laundry Atasan Pria dan Wanita Lainya:</h4>
+                <ul class="list-disc list-inside text-gray-600 space-y-1 ml-1">
+                    <li>Atasan Wanita Polos</li>
+                    <li>Drycleaning Atasan / bawahan Polos</li>
+                    <li>Pressing Atasan / Bawahan</li>
+                    <li>Atasan Wanita Variasi/Manik-manik</li>
+                    <li>Atasan Pria Payet</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+    
+    <br><br>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/6281226804248" target="_blank" 
+       class="fixed bottom-6 right-6 bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-lg hover:scale-110 transition-transform z-50">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer class="bg-[#0b1e4e] text-white pt-12 pb-6 px-6 md:px-12 mt-12">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+            <div class="col-span-1 md:col-span-1">
+                <div class="flex items-center gap-3 mb-4"><img src="./img/locallift.png" alt="LocalLift Logo" class="w-10 h-10 object-contain"><span class="text-xl font-bold logo-gradient-text">LocalLift</span></div>
+                <p class="text-gray-300 text-xs">&copy; 2026 LocalLift Laundry. All rights reserved.</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-sm uppercase tracking-wider mb-4 text-blue-200">Services</h4>
+                <ul class="space-y-2 text-sm text-gray-300">
+                    <li><a href="#" class="hover:text-white transition">Kilogram Laundry</a></li>
+                    <li><a href="#" class="hover:text-white transition">Piece Laundry</a></li>
+                    <li><a href="#" class="hover:text-white transition">Shoe Cleaning</a></li>
+                    <li><a href="#" class="hover:text-white transition">Carpet Cleaning</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-sm uppercase tracking-wider mb-4 text-blue-200">Information</h4>
+                <ul class="space-y-2 text-sm text-gray-300">
+                    <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+                    <li><a href="about-us.html" class="hover:text-white transition">About Us</a></li>
+                    <li><a href="service.html" class="hover:text-white transition">Services</a></li>
+                    <li><a href="promo.html" class="hover:text-white transition">Promo</a></li>
+                    <li><a href="contact.html" class="hover:text-white transition">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-sm uppercase tracking-wider mb-4 text-blue-200">Operational Hours</h4>
+                <p class="text-sm text-gray-300">08:00 - 20:00</p>
+            </div>
+        </div>
+        <div class="border-t border-blue-800 pt-6 text-center text-xs text-gray-500 md:hidden">&copy; 2026 LocalLift Laundry. All rights reserved.</div>
+    </footer>
+
+    <!-- JAVASCRIPT UNTUK PESAN WHATSAPP OTOMATIS DENGAN DISKON 20% -->
+    <script>
+        function orderViaWhatsapp() {
+            // Nomor WhatsApp Tujuan
+            const phoneNumber = "6281226804248"; 
+
+            // Konfigurasi Diskon
+            const DISCOUNT_PERCENT = 20; // Diskon 20%
+            
+            // Data Nota
+            const date = new Date();
+            const formattedDate = date.toLocaleDateString('id-ID', { day: '2-digit', month: '2-digit', year: 'numeric' });
+            const formattedTime = date.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+
+            // Harga & Berat
+            const HargaPerKg = 8000;
+            const Berat = 3.0; // Min order 3kg
+            const Subtotal = HargaPerKg * Berat;
+            const DiskonNominal = Math.round(Subtotal * (DISCOUNT_PERCENT / 100));
+            const TotalBayar = Subtotal - DiskonNominal;
+
+            // Format Rupiah
+            const formatRupiah = (num) => {
+                return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+            };
+
+            // NOTA STANDARD ECONOMY (Dengan Branding LocalLift & Link ke locallift.id)
+            const message = `
+===============================
+       LOCAL LIFT LAUNDRY
+   "Mengangkat Lokal, Membangun Masa Depan"
+===============================
+Alamat: Jl. Merdeka No. 123, Jakarta Pusat
+Wa    : 0812 2680 4248
+===============================
+Tanggal : ${formattedDate} - ${formattedTime}
+No Nota : AUTO-${Date.now().toString().slice(-6)}
+Kasir   : Online System
+Nama    : Putri
+===============================
+Tipe Laundry : KG'an (REGULER)
+Tipe Layanan : Standard Economy (Cuci + Kering + Lipat)
+Jenis Pewangi: Harum
+Berat (kg)   : ${Berat} (Min. Order 3kg)
+Harga /kg    : Rp ${formatRupiah(HargaPerKg)},-
+===============================
+Subtotal      = Rp ${formatRupiah(Subtotal)},-
+Diskon (${DISCOUNT_PERCENT}%) = Rp ${formatRupiah(DiskonNominal)},-
+Bayar         = Rp ${formatRupiah(TotalBayar)},-
+Dibayar       = Rp ${formatRupiah(TotalBayar)},-
+Kembalian     = Rp 0,-
+===============================
+Perkiraan Selesai : ${new Date(date.getTime() + 3*24*60*60*1000).toLocaleDateString('id-ID', { day: '2-digit', month: '2-digit', year: 'numeric' })} - ${formattedTime}
+===============================
+Status  : Belum Lunas (COD/Transfer)
+Diambil : -
+===============================
+KETENTUAN:
+1. Pakaian Luntur dan kerusakan akibat jenis bahan bukan menjadi tanggung jawab laundry.
+2. Komplain pakaian kami layani 1x24 jam, sejak pakaian diambil.
+3. Pengambilan laundry wajib menggunakan nota asli.
+4. Laundry yang tidak diambil hingga 1 bulan, jika terjadi kerusakan menjadi tanggung jawab pemilik.
+===============================
+Terima kasih atas kunjungan anda
+===============================
+Klik link dibawah ini untuk melihat nota digital & logo kami:
+https://locallift.id
+`.trim();
+
+            // Encode untuk URL
+            const encodedMessage = encodeURIComponent(message);
+            const waUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+
+            // Buka WhatsApp
+            window.open(waUrl, '_blank');
+        }
+    </script>
+
+</body>
+</html>
